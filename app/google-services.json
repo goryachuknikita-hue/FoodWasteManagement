@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "586446741595",
+    "project_id": "food-waste-management-a2f11",
+    "storage_bucket": "food-waste-management-a2f11.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:586446741595:android:13131bc5df987f76971f7e",
+        "android_client_info": {
+          "package_name": "com.foodwastemanagement"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "586446741595-bpsrb7ebe7dlbo1200abl11os8kt85gb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_T28m5dTrXOdo3J8JLcLmNt3YoJocs24"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "586446741595-bpsrb7ebe7dlbo1200abl11os8kt85gb.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
