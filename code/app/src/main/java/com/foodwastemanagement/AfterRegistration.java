@@ -1,13 +1,21 @@
 package com.foodwastemanagement;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
+import android.widget.Toast;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class AfterRegistration extends AppCompatActivity {
 
@@ -86,12 +94,34 @@ public class AfterRegistration extends AppCompatActivity {
                     emailAddress.setError("Please enter a description of your restaurant");
                     emailAddress.requestFocus();
                 }
+                else
+                {
+                    makeProfAndLogIn(n, email, pWord, ponNum, c, addr, cuis, desc);
+                }
 
 
 
             }
         });
+    }
 
+    private void makeProfAndLogIn(String n, String email, String pWord, String ponNum, String c, String addr, String cuis, String desc)
+    {
+        FirebaseAuth mFirebaseAuth = FirebaseAuth.getInstance();
+        mFirebaseAuth.createUserWithEmailAndPassword(email, pWord).addOnCompleteListener(AfterRegistration.this, new OnCompleteListener<AuthResult>() {
+            @Override
+            public void onComplete(@NonNull Task<AuthResult> task)
+            {
+                if(!task.isSuccessful())
+                {
+                    Toast.makeText(AfterRegistration.this, "Registration unsuccessful, try again", Toast.LENGTH_SHORT).show();
+                }
+                else
+                {
+                    startActivity(new Intent(AfterRegistration.this,ProfileActivity.class));
+                }
+            }
+        });
 
     }
 }
