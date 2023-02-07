@@ -16,6 +16,9 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 
 public class AfterRegistration extends AppCompatActivity {
 
@@ -36,6 +39,7 @@ public class AfterRegistration extends AppCompatActivity {
         address = findViewById(R.id.editText6);
         cuisine = findViewById(R.id.editText7);
         description = findViewById(R.id.editText8);
+        progBar = findViewById(R.id.progressBar);
         profileButton = findViewById(R.id.profButton);
         profileButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -94,19 +98,23 @@ public class AfterRegistration extends AppCompatActivity {
                     emailAddress.setError("Please enter a description of your restaurant");
                     emailAddress.requestFocus();
                 }
-                else
+                // If the user has typed something into each parameter, create a new user in the function below
+                else if(!(n.isEmpty() && email.isEmpty() && pWord.isEmpty() && ponNum.isEmpty() && c.isEmpty() && addr.isEmpty() && cuis.isEmpty() && desc.isEmpty()))
                 {
+                    //progBar.setVisibility(View.VISIBLE);
                     makeProfAndLogIn(n, email, pWord, ponNum, c, addr, cuis, desc);
                 }
-
-
-
+                else
+                {
+                    Toast.makeText(AfterRegistration.this, "Error Occurred", Toast.LENGTH_SHORT).show();
+                }
             }
         });
     }
 
     private void makeProfAndLogIn(String n, String email, String pWord, String ponNum, String c, String addr, String cuis, String desc)
     {
+        // Used for authenticating the restaurants profile
         FirebaseAuth mFirebaseAuth = FirebaseAuth.getInstance();
         mFirebaseAuth.createUserWithEmailAndPassword(email, pWord).addOnCompleteListener(AfterRegistration.this, new OnCompleteListener<AuthResult>() {
             @Override
@@ -114,12 +122,41 @@ public class AfterRegistration extends AppCompatActivity {
             {
                 if(!task.isSuccessful())
                 {
-                    Toast.makeText(AfterRegistration.this, "Registration unsuccessful, try again", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(AfterRegistration.this, "Registration unsuccessful, try again 1", Toast.LENGTH_SHORT).show();
                 }
                 else
                 {
-                    startActivity(new Intent(AfterRegistration.this,ProfileActivity.class));
+                    Toast.makeText(AfterRegistration.this, "Registration successful", Toast.LENGTH_SHORT).show();
+                    FirebaseUser firebaseUser = mFirebaseAuth.getCurrentUser();
+
+                    //Save the data of the restaurant into the the firebase database
+                    EnterDataIntoDatabase writeData = new EnterDataIntoDatabase(n, ponNum, c, addr, cuis, desc);
+
+                    // Enter the restaurants data into the firebase database
+                    DatabaseReference userReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Registered Restaurants");
+
+                    userReference.child(firebaseUser.getUid()).setValue(writeData).addOnCompleteListener(new OnCompleteListener<Void>() {
+                        @Override
+                        public void onComplete(@NonNull Task<Void> task)
+                        {
+                            if(!task.isSuccessful())
+                            {
+                                Toast.makeText(AfterRegistration.this, "Registration unsuccessful, try again 2", Toast.LENGTH_SHORT).show();
+                            }
+                            else
+                            {
+                                // Upon successful registration and profile creation, open the profile page
+                                Intent intent = new Intent(AfterRegistration.this, ProfileActivity.class);
+                                //This is used to prevent the user from returning back to the Registration page when pressing back button after registering
+                                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_CLEAR_TASK
+                                        | Intent.FLAG_ACTIVITY_NEW_TASK);
+                                startActivity(intent);
+                                finish();
+                            }
+                        }
+                    });
                 }
+                //progBar.setVisibility(View.GONE);
             }
         });
 

@@ -1,0 +1,87 @@
+package com.foodwastemanagement;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.util.Patterns;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ProgressBar;
+import android.widget.Toast;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
+
+public class LoginActivity extends AppCompatActivity {
+
+    private EditText email, password;
+    private ProgressBar progBar;
+    private FirebaseAuth loginProfile;
+    Button loginButton;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_login);
+
+        email = findViewById(R.id.editText);
+        password = findViewById(R.id.editText2);
+        progBar = findViewById(R.id.progressBar);
+        loginButton = findViewById(R.id.profButton);
+
+        loginProfile = FirebaseAuth.getInstance();
+
+        loginButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String em = email.getText().toString();
+                String pwd = password.getText().toString();
+
+                if(em.isEmpty())
+                {
+                    email.setError("Please enter your account's email address");
+                    email.requestFocus();
+                }
+                else if (!Patterns.EMAIL_ADDRESS.matcher(em).matches())
+                {
+                    Toast.makeText(LoginActivity.this, "Re-enter a correct address please", Toast.LENGTH_SHORT).show();
+                    email.setError("Email is required");
+                    email.requestFocus();
+                }
+                else if(pwd.isEmpty())
+                {
+                    password.setError("Please enter your account's password");
+                    password.requestFocus();
+                }
+                else if(!(em.isEmpty() && pwd.isEmpty()))
+                {
+                    progBar.setVisibility(View.VISIBLE);
+                    logIn(em, pwd);
+                }
+            }
+        });
+
+    }
+
+    private void logIn(String em, String pwd)
+    {
+        loginProfile.signInWithEmailAndPassword(em, pwd).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+            @Override
+            public void onComplete(@NonNull Task<AuthResult> task) {
+                if(task.isSuccessful())
+                {
+                    Toast.makeText(LoginActivity.this, "You have successfully logged in", Toast.LENGTH_SHORT).show();
+                }
+                else
+                {
+                    Toast.makeText(LoginActivity.this, "An error occurred", Toast.LENGTH_SHORT).show();
+                }
+                progBar.setVisibility(View.GONE);
+            }
+        });
+    }
+}
