@@ -8,10 +8,155 @@
 
    <LinearLayout
        android:layout_width="match_parent"
-       android:layout_height="250dp"
+       android:layout_height="wrap_content"
        android:orientation="vertical">
 
+      <RelativeLayout
+          android:layout_width="match_parent"
+          android:layout_height="350dp"
+          android:background="@color/orange">
 
+         <ImageView
+             android:id="@+id/imageView1"
+             android:layout_width="200dp"
+             android:layout_height="200dp"
+             android:layout_centerVertical="true"
+             android:background="@drawable/no_profile_pic" />
+
+         <ImageView
+             android:id="@+id/imageView2"
+             android:layout_width="200dp"
+             android:layout_height="200dp"
+             android:layout_centerInParent="true"
+             android:background="@drawable/no_profile_pic"/>
+
+         <ImageView
+             android:id="@+id/imageView3"
+             android:layout_width="200dp"
+             android:layout_height="200dp"
+             android:layout_centerVertical="true"
+             android:layout_marginLeft="400dp"
+             android:background="@drawable/no_profile_pic" />
+
+      </RelativeLayout>
+
+      <RelativeLayout
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:layout_margin="15dp"
+          android:background="@color/light_gray"
+          android:padding="20dp">
+
+         <TextView
+             android:id="@+id/textview1"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:hint="Restaurants name"
+             android:textSize="25sp" />
+
+         <View
+             android:id="@+id/line1"
+             android:layout_width="match_parent"
+             android:layout_height="5dp"
+             android:layout_below="@id/textview1"
+             android:layout_marginTop="20dp"
+             android:background="@color/orange" />
+
+         <TextView
+             android:id="@+id/textview2"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:layout_below="@id/line1"
+             android:layout_marginTop="80dp"
+             android:hint="Restaurants Email"
+             android:textSize="25sp" />
+
+         <View
+             android:id="@+id/line2"
+             android:layout_width="match_parent"
+             android:layout_height="5dp"
+             android:layout_below="@id/textview2"
+             android:layout_marginTop="20dp"
+             android:background="@color/orange" />
+
+         <TextView
+             android:id="@+id/textview3"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:layout_below="@id/line2"
+             android:layout_marginTop="80dp"
+             android:hint="Restaurants phone number"
+             android:textSize="25sp" />
+
+         <View
+             android:id="@+id/line3"
+             android:layout_width="match_parent"
+             android:layout_height="5dp"
+             android:layout_below="@id/textview3"
+             android:layout_marginTop="20dp"
+             android:background="@color/orange" />
+
+         <TextView
+             android:id="@+id/textview4"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:layout_below="@id/line3"
+             android:layout_marginTop="80dp"
+             android:hint="Restaurants city of location"
+             android:textSize="25sp" />
+
+         <View
+             android:id="@+id/line4"
+             android:layout_width="match_parent"
+             android:layout_height="5dp"
+             android:layout_below="@id/textview4"
+             android:layout_marginTop="20dp"
+             android:background="@color/orange" />
+
+         <TextView
+             android:id="@+id/textview5"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:layout_below="@id/line4"
+             android:layout_marginTop="80dp"
+             android:hint="Pickup location for food"
+             android:textSize="25sp" />
+
+         <View
+             android:id="@+id/line5"
+             android:layout_width="match_parent"
+             android:layout_height="5dp"
+             android:layout_below="@id/textview5"
+             android:layout_marginTop="20dp"
+             android:background="@color/orange" />
+
+         <TextView
+             android:id="@+id/textview6"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:layout_below="@id/line5"
+             android:layout_marginTop="80dp"
+             android:hint="The cuisine of the restaurant"
+             android:textSize="25sp" />
+
+         <View
+             android:id="@+id/line6"
+             android:layout_width="match_parent"
+             android:layout_height="5dp"
+             android:layout_below="@id/textview6"
+             android:layout_marginTop="20dp"
+             android:background="@color/orange" />
+
+         <TextView
+             android:id="@+id/textview7"
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:layout_below="@id/line6"
+             android:layout_marginTop="80dp"
+             android:hint="About the restaurant"
+             android:textSize="25sp" />
+
+      </RelativeLayout>
 
    </LinearLayout>
 
