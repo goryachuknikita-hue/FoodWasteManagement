@@ -3,6 +3,7 @@ package com.foodwastemanagement;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
@@ -69,16 +70,18 @@ public class LoginActivity extends AppCompatActivity {
 
     private void logIn(String em, String pwd)
     {
-        loginProfile.signInWithEmailAndPassword(em, pwd).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+        loginProfile.signInWithEmailAndPassword(em, pwd).addOnCompleteListener(LoginActivity.this, new OnCompleteListener<AuthResult>() {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
                 if(task.isSuccessful())
                 {
                     Toast.makeText(LoginActivity.this, "You have successfully logged in", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(LoginActivity.this, ProfileActivity.class);
+                    startActivity(intent);
                 }
                 else
                 {
-                    Toast.makeText(LoginActivity.this, "An error occurred", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(LoginActivity.this, "Email or Password may be incorrect or account doesn't exsist. Try again.", Toast.LENGTH_SHORT).show();
                 }
                 progBar.setVisibility(View.GONE);
             }

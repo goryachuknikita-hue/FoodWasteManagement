@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".AddProduct">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <ImageView
+            android:id="@+id/productimage"
+            android:layout_width="300dp"
+            android:layout_height="230dp"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="40dp"
+            android:cropToPadding="false"
+            android:contentDescription="Enter How Much Cookies You Want"
+            android:clickable="true">
+
+        </ImageView>
+
+        <EditText
+            android:id="@+id/productname"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/productimage"
+            android:layout_marginTop="10dp"
+            android:padding="22dp"
+            android:layout_marginLeft="40dp"
+            android:layout_marginRight="40dp"
+            android:inputType="textMultiLine"
+            android:hint="Product Name"
+            android:textSize="17dp"
+            tools:ignore="UnknownId" />
+
+        <EditText
+            android:id="@+id/productdesc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/productname"
+            android:layout_marginTop="10dp"
+            android:padding="22dp"
+            android:layout_marginLeft="40dp"
+            android:layout_marginRight="40dp"
+            android:inputType="textMultiLine"
+            android:hint="Product Description"
+            android:textSize="17dp"
+            tools:ignore="UnknownId" />
+
+        <EditText
+            android:id="@+id/portions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/productdesc"
+            android:layout_marginTop="10dp"
+            android:padding="22dp"
+            android:layout_marginLeft="40dp"
+            android:layout_marginRight="40dp"
+            android:inputType="textMultiLine"
+            android:hint="How many portions will be donated"
+            android:textSize="17dp"
+            tools:ignore="UnknownId" />
+
+        <EditText
+            android:id="@+id/pickup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/portions"
+            android:layout_marginTop="10dp"
+            android:padding="22dp"
+            android:layout_marginLeft="40dp"
+            android:layout_marginRight="40dp"
+            android:inputType="textMultiLine"
+            android:hint="The Pickup Location"
+            android:textSize="17dp"
+            tools:ignore="UnknownId" />
+
+        <EditText
+            android:id="@+id/time"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/pickup"
+            android:layout_marginTop="10dp"
+            android:padding="22dp"
+            android:layout_marginLeft="40dp"
+            android:layout_marginRight="40dp"
+            android:inputType="textMultiLine"
+            android:hint="How long it will be up for"
+            android:textSize="17dp"
+            tools:ignore="UnknownId" />
+
+        <Button
+            android:id="@+id/addproduct"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/time"
+            android:layout_marginLeft="70dp"
+            android:layout_marginRight="70dp"
+            android:layout_marginTop="5dp"
+            android:padding="22dp"
+            android:text="Upload your food"
+            android:textSize="12sp"
+            android:backgroundTint="@color/orange"
+            android:textColor="@color/black"/>
+
+    </RelativeLayout>
+
+</ScrollView>

@@ -28,7 +28,7 @@
              android:layout_width="200dp"
              android:layout_height="200dp"
              android:layout_centerInParent="true"
-             android:background="@drawable/no_profile_pic"/>
+             android:background="@drawable/no_profile_pic" />
 
          <ImageView
              android:id="@+id/imageView3"
@@ -76,7 +76,7 @@
              android:layout_width="match_parent"
              android:layout_height="5dp"
              android:layout_below="@id/textview2"
-             android:layout_marginTop="20dp"
+             android:layout_marginTop="-140dp"
              android:background="@color/orange" />
 
          <TextView
@@ -157,6 +157,16 @@
              android:textSize="25sp" />
 
       </RelativeLayout>
+
+      <Button
+          android:id="@+id/donateButton"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:text="Donate Food Here"
+          android:textSize="25sp"
+          android:backgroundTint="@color/orange"
+          android:layout_margin="60dp"
+          android:padding="30dp"/>
 
    </LinearLayout>
 

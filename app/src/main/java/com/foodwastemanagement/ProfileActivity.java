@@ -3,7 +3,10 @@ package com.foodwastemanagement;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -24,6 +27,8 @@ public class ProfileActivity extends AppCompatActivity {
     ImageView profileImage;
     FirebaseAuth auth;
 
+    Button donate;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -36,6 +41,7 @@ public class ProfileActivity extends AppCompatActivity {
         cuisine = findViewById(R.id.textview5);
         pickup = findViewById(R.id.textview6);
         description = findViewById(R.id.textview7);
+        donate = findViewById(R.id.donateButton);
 
         auth = FirebaseAuth.getInstance();
         FirebaseUser firebaseUser = auth.getCurrentUser();
@@ -80,5 +86,12 @@ public class ProfileActivity extends AppCompatActivity {
                 }
             });
         }
+
+        donate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(ProfileActivity.this, CategoryActivity.class));
+            }
+        });
     }
 }

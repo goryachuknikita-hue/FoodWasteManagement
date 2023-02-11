@@ -9,7 +9,7 @@ import android.widget.Button;
 
 public class MainActivity extends AppCompatActivity {
 
-    Button restaurant, organisation;
+    Button restaurant, organisation, logIn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -18,11 +18,19 @@ public class MainActivity extends AppCompatActivity {
 
         restaurant = findViewById(R.id.button);
         organisation = findViewById(R.id.button3);
+        logIn = findViewById(R.id.button2);
 
         restaurant.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(MainActivity.this, AfterRegistration.class));
+            }
+        });
+
+        logIn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, LoginActivity.class));
             }
         });
     }
