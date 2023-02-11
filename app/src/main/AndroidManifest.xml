@@ -12,6 +12,9 @@
         android:theme="@style/Theme.FoodWasteManagement"
         tools:targetApi="31">
         <activity
+            android:name=".ProductPageActivity"
+            android:exported="false" />
+        <activity
             android:name=".AddProduct"
             android:exported="false" />
         <activity
