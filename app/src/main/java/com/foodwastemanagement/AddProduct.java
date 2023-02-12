@@ -15,6 +15,7 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Toast;
 
+import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -29,7 +30,7 @@ import com.google.firebase.storage.UploadTask;
 
 public class AddProduct extends AppCompatActivity {
 
-    private String category;
+    private String category, imageUrl;
     ImageView productImage;
     private EditText productName, productDesc, productPorstions, pickUp, availableTime;
     private Button addProductButton;
@@ -43,7 +44,7 @@ public class AddProduct extends AppCompatActivity {
         setContentView(R.layout.activity_add_product);
 
         category = getIntent().getExtras().get("category").toString();
-        refForProductImage = FirebaseStorage.getInstance().getReference().child("Product Images");
+        refForProductImage = FirebaseStorage.getInstance("gs://food-waste-management-a2f11.appspot.com/").getReference().child("Product Images");
 
         //Toast.makeText(this, category, Toast.LENGTH_SHORT).show();
 
@@ -99,18 +100,68 @@ public class AddProduct extends AppCompatActivity {
                 }
                 else
                 {
-                    productDataIntoDatabase(category, name, desc, portions, collect, duration);
+                    StorageReference filePath = refForProductImage.child(productImageUri.getLastPathSegment());
+                    final UploadTask storeProductImage = filePath.putFile(productImageUri);
+
+                    storeProductImage.addOnFailureListener(new OnFailureListener() {
+                        @Override
+                        public void onFailure(@NonNull Exception e)
+                        {
+
+                            Toast.makeText(AddProduct.this, "Failed to upload image", Toast.LENGTH_SHORT).show();
+                        }
+                    }).addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
+                        @Override
+                        public void onSuccess(UploadTask.TaskSnapshot taskSnapshot)
+                        {
+                            Toast.makeText(AddProduct.this, "Image Uploaded Successfully!!", Toast.LENGTH_SHORT).show();
+                            Task<Uri> getLink = storeProductImage.continueWithTask(new Continuation<UploadTask.TaskSnapshot, Task<Uri>>() {
+                                @Override
+                                public Task<Uri> then(@NonNull Task<UploadTask.TaskSnapshot> task) throws Exception
+                                {
+                                    if (!task.isSuccessful())
+                                    {
+                                        throw task.getException();
+                                    }
+
+                                    imageUrl = filePath.getDownloadUrl().toString();
+                                    return filePath.getDownloadUrl();
+                                }
+                            }).addOnCompleteListener(new OnCompleteListener<Uri>() {
+                                @Override
+                                public void onComplete(@NonNull Task<Uri> task)
+                                {
+                                    if(task.isSuccessful())
+                                    {
+                                        imageUrl = task.getResult().toString();
+                                        Toast.makeText(AddProduct.this, "Got product image url", Toast.LENGTH_SHORT).show();
+                                        productDataIntoDatabase(category, imageUrl, name, desc, portions, collect, duration);
+                                    }
+                                }
+                            });
+                        }
+                    });
                 }
 
             }
         });
     }
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
 
-    private void productDataIntoDatabase(String category, String name, String desc, String portions, String collect, String duration) {
+        if(resultCode==RESULT_OK && requestCode==REQ_CODE && data != null)
+        {
+            productImageUri = data.getData();
+            productImage.setImageURI(productImageUri);
+        }
+    }
+
+    private void productDataIntoDatabase(String category, String imageUrl, String name, String desc, String portions, String collect, String duration) {
         FirebaseAuth toGetUserId = FirebaseAuth.getInstance();
         FirebaseUser firebaseUser = toGetUserId.getCurrentUser();
 
-        ProductDatabase writeData = new ProductDatabase(category, name, desc, portions, collect, duration);
+        ProductDatabase writeData = new ProductDatabase(category, imageUrl, name, desc, portions, collect, duration);
         DatabaseReference productsReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Products");
         productsReference.child(firebaseUser.getUid()).setValue(writeData).addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
@@ -126,33 +177,5 @@ public class AddProduct extends AppCompatActivity {
 
             }
         });
-    }
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-
-        if(resultCode==RESULT_OK && requestCode==REQ_CODE && data != null)
-        {
-            productImageUri = data.getData();
-            productImage.setImageURI(productImageUri);
-
-            StorageReference filePath = refForProductImage.child(productImageUri.getLastPathSegment());
-
-            UploadTask storeProductImage = filePath.putFile(productImageUri);
-
-            storeProductImage.addOnFailureListener(new OnFailureListener() {
-                @Override
-                public void onFailure(@NonNull Exception e) {
-                    Toast.makeText(AddProduct.this, "Failed to upload image", Toast.LENGTH_SHORT).show();
-                }
-            }).addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
-                @Override
-                public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
-                    Toast.makeText(AddProduct.this, "Image Uploaded Successfully!!", Toast.LENGTH_SHORT).show();
-                }
-            });
-
-        }
-        return ;
     }
 }
