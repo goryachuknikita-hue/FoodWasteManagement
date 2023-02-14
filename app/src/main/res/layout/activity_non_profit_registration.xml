@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".AfterRegistration"
+    android:background="@color/yellow">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="15dp"
+        android:layout_margin="15dp"
+        android:background="@color/light_gray">
+
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="552dp"
+            android:layout_height="61dp"
+            android:layout_marginTop="30dp"
+            android:text="Please Enter Your Account Details Here"
+            android:textAlignment="center"
+            android:textAppearance="@style/TextAppearance.AppCompat.Headline"/>
+
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/textView"
+            android:text="Organisations Name"
+            android:padding="6dp"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginTop="50dp"/>
+
+        <EditText
+            android:id="@+id/editText"
+            android:layout_width="543dp"
+            android:layout_height="58dp"
+            android:layout_below="@+id/textView2"
+            android:layout_marginTop="7dp"
+            android:hint="Write your organistaions name here"
+            android:inputType="textPersonName"
+            android:padding="6dp"
+            android:textSize="16sp"
+            android:background="@drawable/border"/>
+
+        <TextView
+            android:id="@+id/textView3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/editText"
+            android:text="Email Address"
+            android:padding="6dp"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginTop="50dp"/>
+
+        <EditText
+            android:id="@+id/editText2"
+            android:layout_width="543dp"
+            android:layout_height="58dp"
+            android:layout_below="@+id/textView3"
+            android:layout_marginTop="7dp"
+            android:hint="Your Organisations Email Address"
+            android:inputType="textEmailAddress"
+            android:padding="6dp"
+            android:textSize="16sp"
+            android:background="@drawable/border"
+            tools:ignore="DuplicateIds" />
+
+        <TextView
+            android:id="@+id/textView4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/editText2"
+            android:text="Account Password"
+            android:padding="6dp"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginTop="50dp"/>
+
+        <EditText
+            android:id="@+id/editText3"
+            android:layout_width="543dp"
+            android:layout_height="58dp"
+            android:layout_below="@+id/textView4"
+            android:layout_marginTop="7dp"
+            android:hint="Your Account Password"
+            android:inputType="textPassword"
+            android:padding="6dp"
+            android:textSize="16sp"
+            android:background="@drawable/border"
+            tools:ignore="DuplicateIds" />
+
+        <TextView
+            android:id="@+id/textView5"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/editText3"
+            android:text="Business Phone Number"
+            android:padding="6dp"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginTop="50dp"/>
+
+        <EditText
+            android:id="@+id/editText4"
+            android:layout_width="543dp"
+            android:layout_height="58dp"
+            android:layout_below="@+id/textView5"
+            android:layout_marginTop="7dp"
+            android:hint="Your business phone number"
+            android:inputType="phone"
+            android:padding="6dp"
+            android:textSize="16sp"
+            android:background="@drawable/border"
+            tools:ignore="DuplicateIds" />
+
+        <TextView
+            android:id="@+id/textView6"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/editText4"
+            android:text="City"
+            android:padding="6dp"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginTop="50dp"/>
+
+        <EditText
+            android:id="@+id/editText5"
+            android:layout_width="543dp"
+            android:layout_height="58dp"
+            android:layout_below="@+id/textView6"
+            android:layout_marginTop="7dp"
+            android:hint="Your organisations city location"
+            android:inputType="text"
+            android:padding="6dp"
+            android:textSize="16sp"
+            android:background="@drawable/border"
+            tools:ignore="DuplicateIds" />
+
+        <TextView
+            android:id="@+id/textView7"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/editText5"
+            android:text="Description"
+            android:padding="6dp"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginTop="50dp"/>
+
+        <EditText
+            android:id="@+id/editText6"
+            android:layout_width="543dp"
+            android:layout_height="58dp"
+            android:layout_below="@+id/textView7"
+            android:layout_marginTop="7dp"
+            android:hint="Tell us about the work your organisation does"
+            android:inputType="textMultiLine|text"
+            android:padding="6dp"
+            android:textSize="16sp"
+            android:background="@drawable/border"
+            tools:ignore="DuplicateIds" />
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="70dp"
+            android:layout_marginRight="70dp"
+            android:id="@+id/profButton"
+            android:layout_below="@+id/editText6"
+            android:layout_marginTop="50dp"
+            android:text="Set Up Profile"/>
+
+        <ProgressBar
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/progressBar"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:elevation="10dp"
+            android:visibility="gone"/>
+
+    </RelativeLayout>
+
+</ScrollView>

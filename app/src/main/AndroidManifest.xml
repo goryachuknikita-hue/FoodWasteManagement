@@ -12,6 +12,15 @@
         android:theme="@style/Theme.FoodWasteManagement"
         tools:targetApi="31">
         <activity
+            android:name=".OrganisationProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".NonProfitRegistrationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ProductInformationActivity"
+            android:exported="false" />
+        <activity
             android:name=".ProductPageActivity"
             android:exported="false" />
         <activity

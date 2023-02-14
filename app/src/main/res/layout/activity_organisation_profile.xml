@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".OrganisationProfileActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:background="@color/yellow">
+
+            <ImageView
+                android:id="@+id/imageView1"
+                android:layout_width="175dp"
+                android:layout_height="175dp"
+                android:layout_centerVertical="true"
+                android:background="@drawable/no_profile_pic" />
+
+            <ImageView
+                android:id="@+id/imageView2"
+                android:layout_width="175dp"
+                android:layout_height="175dp"
+                android:layout_centerInParent="true"
+                android:layout_alignParentRight="true"
+                android:background="@drawable/no_profile_pic" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_margin="15dp"
+            android:background="@color/light_gray"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/textview1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="Organisation name"
+                android:textSize="25sp" />
+
+            <View
+                android:id="@+id/line1"
+                android:layout_width="match_parent"
+                android:layout_height="5dp"
+                android:layout_below="@id/textview1"
+                android:layout_marginTop="20dp"
+                android:background="@color/yellow" />
+
+            <TextView
+                android:id="@+id/textview2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/line1"
+                android:layout_marginTop="80dp"
+                android:hint="Organisations Email"
+                android:textSize="25sp" />
+
+            <View
+                android:id="@+id/line2"
+                android:layout_width="match_parent"
+                android:layout_height="5dp"
+                android:layout_below="@id/textview2"
+                android:layout_marginTop="10dp"
+                android:background="@color/yellow" />
+
+            <TextView
+                android:id="@+id/textview3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/line2"
+                android:layout_marginTop="80dp"
+                android:hint="The organisations phone number"
+                android:textSize="25sp" />
+
+            <View
+                android:id="@+id/line3"
+                android:layout_width="match_parent"
+                android:layout_height="5dp"
+                android:layout_below="@id/textview3"
+                android:layout_marginTop="20dp"
+                android:background="@color/yellow" />
+
+            <TextView
+                android:id="@+id/textview4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/line3"
+                android:layout_marginTop="80dp"
+                android:hint="Organisations city of location"
+                android:textSize="25sp" />
+
+            <View
+                android:id="@+id/line4"
+                android:layout_width="match_parent"
+                android:layout_height="5dp"
+                android:layout_below="@id/textview4"
+                android:layout_marginTop="20dp"
+                android:background="@color/yellow" />
+
+            <TextView
+                android:id="@+id/textview5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/line4"
+                android:layout_marginTop="80dp"
+                android:hint="About the organisation"
+                android:textSize="25sp" />
+
+        </RelativeLayout>
+
+        <Button
+            android:id="@+id/donateButton"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="Aquire donated food"
+            android:textSize="20sp"
+            android:backgroundTint="@color/yellow"
+            android:layout_margin="60dp"
+            android:padding="25dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

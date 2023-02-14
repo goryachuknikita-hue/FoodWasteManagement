@@ -27,6 +27,13 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        organisation.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, NonProfitRegistrationActivity.class));
+            }
+        });
+
         logIn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

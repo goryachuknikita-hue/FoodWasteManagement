@@ -88,7 +88,7 @@
             android:layout_height="58dp"
             android:layout_below="@+id/textView4"
             android:layout_marginTop="7dp"
-            android:hint="Your Acount Password"
+            android:hint="Your Account Password"
             android:inputType="textPassword"
             android:padding="6dp"
             android:textSize="16sp"
