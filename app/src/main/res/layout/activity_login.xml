@@ -93,6 +93,13 @@
             android:elevation="10dp"
             android:visibility="gone"/>
 
+        <Spinner
+            android:id="@+id/spinner"
+            android:layout_width="207dp"
+            android:layout_height="48dp"
+            tools:layout_editor_absoluteX="161dp"
+            tools:layout_editor_absoluteY="175dp"/>
+
     </RelativeLayout>
 
 </ScrollView>
