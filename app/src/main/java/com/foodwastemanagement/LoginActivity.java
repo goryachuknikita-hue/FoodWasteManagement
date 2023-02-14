@@ -30,39 +30,39 @@ public class LoginActivity extends AppCompatActivity {
     Button loginButton;
     Spinner spinner;
 
-    protected void onCreate2(Bundle savedInstanceState){
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
-        password=(EditText)findViewById(R.id.editText2);
-        email=(EditText)findViewById(R.id.editText);
-        loginButton=(Button)findViewById(R.id.profButton);
-        spinner=(Spinner)findViewById(R.id.spinner);
-        ArrayAdapter <CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.usertype, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
+        password = (EditText) findViewById(R.id.editText2);
+        email = (EditText) findViewById(R.id.editText);
+        loginButton = (Button) findViewById(R.id.profButton);
+        spinner = (Spinner) findViewById(R.id.spinner);
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.usertype, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
         spinner.setAdapter(adapter);
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String item= spinner.getSelectedItem().toString();
+                String item = spinner.getSelectedItem().toString();
                 BreakIterator editText2 = null;
-                if(this.getText().toString().equals("admin") && editText2.getText().toString().equals("admin") && item.equals("admin")){
-                    Intent intent = new Intent(LoginActivity.this, admin.class);
+                if (email.getText().toString().equals("admin") && editText2.getText().toString().equals("admin") && item.equals("admin")) {
+                    Intent intent = new Intent(LoginActivity.this, OrganisationProfileActivity.class);
                     startActivity(intent);
-                }else if(this.getText().toString().equals("admin") && editText2.getText().toString().equals("admin") && item.equals("user")) {
-                    Intent intent = new Intent(LoginActivity.this, admin.class);
+                } else if (password.getText().toString().equals("admin") && editText2.getText().toString().equals("admin") && item.equals("user")) {
+                    Intent intent = new Intent(LoginActivity.this, OrganisationProfileActivity.class);
                     startActivity(intent);
-                }else{
+                } else {
                     Toast.makeText(getApplicationContext(), "Error", Toast.LENGTH_LONG).show();
                 }
             }
 
             private Object getText() {
-            return null;
+                return null;
             }
         });
     }
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
+
+    protected void onCreate2(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
@@ -79,24 +79,17 @@ public class LoginActivity extends AppCompatActivity {
                 String em = email.getText().toString();
                 String pwd = password.getText().toString();
 
-                if(em.isEmpty())
-                {
+                if (em.isEmpty()) {
                     email.setError("Please enter your account's email address");
                     email.requestFocus();
-                }
-                else if (!Patterns.EMAIL_ADDRESS.matcher(em).matches())
-                {
+                } else if (!Patterns.EMAIL_ADDRESS.matcher(em).matches()) {
                     Toast.makeText(LoginActivity.this, "Re-enter a correct address please", Toast.LENGTH_SHORT).show();
                     email.setError("Email is required");
                     email.requestFocus();
-                }
-                else if(pwd.isEmpty())
-                {
+                } else if (pwd.isEmpty()) {
                     password.setError("Please enter your account's password");
                     password.requestFocus();
-                }
-                else if(!(em.isEmpty() && pwd.isEmpty()))
-                {
+                } else if (!(em.isEmpty() && pwd.isEmpty())) {
                     progBar.setVisibility(View.VISIBLE);
                     logIn(em, pwd);
                 }
@@ -105,19 +98,15 @@ public class LoginActivity extends AppCompatActivity {
 
     }
 
-    private void logIn(String em, String pwd)
-    {
+    private void logIn(String em, String pwd) {
         loginProfile.signInWithEmailAndPassword(em, pwd).addOnCompleteListener(LoginActivity.this, new OnCompleteListener<AuthResult>() {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
-                if(task.isSuccessful())
-                {
+                if (task.isSuccessful()) {
                     Toast.makeText(LoginActivity.this, "You have successfully logged in", Toast.LENGTH_SHORT).show();
                     Intent intent = new Intent(LoginActivity.this, ProfileActivity.class);
                     startActivity(intent);
-                }
-                else
-                {
+                } else {
                     Toast.makeText(LoginActivity.this, "Email or Password may be incorrect or account doesn't exsist. Try again.", Toast.LENGTH_SHORT).show();
                 }
                 progBar.setVisibility(View.GONE);
