@@ -132,7 +132,7 @@ public class NonProfitRegistrationActivity extends AppCompatActivity {
                             else
                             {
                                 // Upon successful registration and profile creation, open the profile page
-                                Intent intent = new Intent(NonProfitRegistrationActivity.this, ProfileActivity.class);
+                                Intent intent = new Intent(NonProfitRegistrationActivity.this, OrganisationProfileActivity.class);
                                 //This is used to prevent the user from returning back to the Registration page when pressing back button after registering
                                 intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_CLEAR_TASK
                                         | Intent.FLAG_ACTIVITY_NEW_TASK);

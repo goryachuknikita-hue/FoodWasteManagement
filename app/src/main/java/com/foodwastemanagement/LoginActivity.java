@@ -28,17 +28,19 @@ public class LoginActivity extends AppCompatActivity {
     private ProgressBar progBar;
     private FirebaseAuth loginProfile;
     Button loginButton;
-    Spinner spinner;
+    //Spinner spinner;
 
-    protected void onCreate(Bundle savedInstanceState) {
+    /*protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
         password = (EditText) findViewById(R.id.editText2);
         email = (EditText) findViewById(R.id.editText);
         loginButton = (Button) findViewById(R.id.profButton);
-        spinner = (Spinner) findViewById(R.id.spinner);
-        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.usertype, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
-        spinner.setAdapter(adapter);
+
+        loginProfile = FirebaseAuth.getInstance();
+        //spinner = (Spinner) findViewById(R.id.spinner);
+        //ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.usertype, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
+        //spinner.setAdapter(adapter);
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -59,10 +61,10 @@ public class LoginActivity extends AppCompatActivity {
                 return null;
             }
         });
-    }
+    }*/
 
 
-    protected void onCreate2(Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
@@ -104,7 +106,7 @@ public class LoginActivity extends AppCompatActivity {
             public void onComplete(@NonNull Task<AuthResult> task) {
                 if (task.isSuccessful()) {
                     Toast.makeText(LoginActivity.this, "You have successfully logged in", Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(LoginActivity.this, ProfileActivity.class);
+                    Intent intent = new Intent(LoginActivity.this, OrganisationProfileActivity.class);
                     startActivity(intent);
                 } else {
                     Toast.makeText(LoginActivity.this, "Email or Password may be incorrect or account doesn't exsist. Try again.", Toast.LENGTH_SHORT).show();

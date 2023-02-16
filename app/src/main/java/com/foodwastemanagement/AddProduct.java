@@ -30,7 +30,7 @@ import com.google.firebase.storage.UploadTask;
 
 public class AddProduct extends AppCompatActivity {
 
-    private String category, imageUrl;
+    private String category, imageUrl, productID;
     ImageView productImage;
     private EditText productName, productDesc, productPorstions, pickUp, availableTime;
     private Button addProductButton;
@@ -55,6 +55,7 @@ public class AddProduct extends AppCompatActivity {
         pickUp = findViewById(R.id.pickup);
         availableTime = findViewById(R.id.time);
         addProductButton = findViewById(R.id.addproduct);
+        productID = Long.toString(System.currentTimeMillis());
 
         productImage.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -73,6 +74,7 @@ public class AddProduct extends AppCompatActivity {
                 String portions = productPorstions.getText().toString();
                 String collect = pickUp.getText().toString();
                 String duration = availableTime.getText().toString();
+
 
                 if(productImage == null)
                 {
@@ -135,7 +137,7 @@ public class AddProduct extends AppCompatActivity {
                                     {
                                         imageUrl = task.getResult().toString();
                                         Toast.makeText(AddProduct.this, "Got product image url", Toast.LENGTH_SHORT).show();
-                                        productDataIntoDatabase(category, imageUrl, name, desc, portions, collect, duration);
+                                        productDataIntoDatabase(category, imageUrl, productID, name, desc, portions, collect, duration);
                                     }
                                 }
                             });
@@ -157,13 +159,15 @@ public class AddProduct extends AppCompatActivity {
         }
     }
 
-    private void productDataIntoDatabase(String category, String imageUrl, String name, String desc, String portions, String collect, String duration) {
+    private void productDataIntoDatabase(String category, String imageUrl, String productID, String name, String desc, String portions, String collect, String duration) {
         FirebaseAuth toGetUserId = FirebaseAuth.getInstance();
         FirebaseUser firebaseUser = toGetUserId.getCurrentUser();
+        String userId = firebaseUser.getUid();
 
-        ProductDatabase writeData = new ProductDatabase(category, imageUrl, name, desc, portions, collect, duration);
+
+        ProductDatabase writeData = new ProductDatabase(userId, category, imageUrl, productID, name, desc, portions, collect, duration);
         DatabaseReference productsReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Products");
-        productsReference.child(firebaseUser.getUid()).setValue(writeData).addOnCompleteListener(new OnCompleteListener<Void>() {
+        productsReference.child(productID).setValue(writeData).addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
             public void onComplete(@NonNull Task<Void> task) {
                 if(!task.isSuccessful())
