@@ -20,6 +20,14 @@ public class ProductDatabase {
         this.timeAvailable = duration;
     }
 
+    public String getProdId() {
+        return prodId;
+    }
+
+    public void setProdId(String prodId) {
+        this.prodId = prodId;
+    }
+
     public String getuID() {
         return uID;
     }
@@ -42,14 +50,6 @@ public class ProductDatabase {
 
     public void setImage(String image) {
         this.image = image;
-    }
-
-    public String getProdId() {
-        return prodId;
-    }
-
-    public void setProdId(String prodId) {
-        this.prodId = prodId;
     }
 
     public String getTitle() {
