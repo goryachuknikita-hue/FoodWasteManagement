@@ -15,7 +15,7 @@ import com.squareup.picasso.Picasso;
 
 public class ProductViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener
 {
-    public TextView name, desc;
+    public TextView name, city, restName;
     public ImageView imageView;
     public ProductClickListener listener;
 
@@ -24,7 +24,8 @@ public class ProductViewHolder extends RecyclerView.ViewHolder implements View.O
 
         imageView = (ImageView) itemView.findViewById(R.id.product_image);
         name = (TextView) itemView.findViewById(R.id.product_name);
-        desc = (TextView) itemView.findViewById(R.id.product_desc);
+        city = (TextView) itemView.findViewById(R.id.product_city);
+        restName = (TextView) itemView.findViewById(R.id.rest_name);
     }
 
     public void setItemClickListener(ProductClickListener listener)

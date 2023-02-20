@@ -1,5 +1,7 @@
 package com.foodwastemanagement;
 
+import static androidx.constraintlayout.helper.widget.MotionEffect.TAG;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,6 +11,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -22,15 +25,19 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.Query;
+import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
 
 public class AddProduct extends AppCompatActivity {
 
-    private String category, imageUrl, productID;
+    private String category, imageUrl, productID, restName;
     ImageView productImage;
     private EditText productName, productDesc, productPorstions, pickUp, availableTime;
     private Button addProductButton;
@@ -163,21 +170,33 @@ public class AddProduct extends AppCompatActivity {
         FirebaseAuth toGetUserId = FirebaseAuth.getInstance();
         FirebaseUser firebaseUser = toGetUserId.getCurrentUser();
         String userId = firebaseUser.getUid();
-
-
-        ProductDatabase writeData = new ProductDatabase(userId, category, imageUrl, productID, name, desc, portions, collect, duration);
-        DatabaseReference productsReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Products");
-        productsReference.child(productID).setValue(writeData).addOnCompleteListener(new OnCompleteListener<Void>() {
+        DatabaseReference restaurantRef = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Registered Restaurants");
+        restaurantRef.addValueEventListener(new ValueEventListener() {
             @Override
-            public void onComplete(@NonNull Task<Void> task) {
-                if(!task.isSuccessful())
-                {
-                    Toast.makeText(AddProduct.this, "Product addition failed", Toast.LENGTH_SHORT).show();
-                }
-                else
-                {
-                    Toast.makeText(AddProduct.this, "Product added successfully", Toast.LENGTH_SHORT).show();
-                }
+            public void onDataChange(@NonNull DataSnapshot snapshot)
+            {
+                restName = snapshot.child(userId).child("title").getValue(String.class);
+                //Log.d(TAG, "Restaurant: " + restName);
+                ProductDatabase writeData = new ProductDatabase(userId, restName, category, imageUrl, productID, name, desc, portions, collect, duration);
+                DatabaseReference productsReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Products");
+                productsReference.child(productID).setValue(writeData).addOnCompleteListener(new OnCompleteListener<Void>() {
+                    @Override
+                    public void onComplete(@NonNull Task<Void> task) {
+                        if(!task.isSuccessful())
+                        {
+                            Toast.makeText(AddProduct.this, "Product addition failed", Toast.LENGTH_SHORT).show();
+                        }
+                        else
+                        {
+                            Toast.makeText(AddProduct.this, "Product added successfully", Toast.LENGTH_SHORT).show();
+                        }
+
+                    }
+                });
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
 
             }
         });

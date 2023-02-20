@@ -130,7 +130,7 @@ public class AfterRegistration extends AppCompatActivity {
                     FirebaseUser firebaseUser = mFirebaseAuth.getCurrentUser();
 
                     //Save the data of the restaurant into the the firebase database
-                    EnterDataIntoDatabase writeData = new EnterDataIntoDatabase(n, ponNum, c, addr, cuis, desc);
+                    EnterDataIntoDatabase writeData = new EnterDataIntoDatabase(n, email, ponNum, c, addr, cuis, desc);
 
                     // Enter the restaurants data into the firebase database
                     DatabaseReference userReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Registered Restaurants");

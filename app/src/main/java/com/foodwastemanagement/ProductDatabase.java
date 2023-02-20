@@ -2,14 +2,15 @@ package com.foodwastemanagement;
 
 public class ProductDatabase {
 
-    public String uID, type, image, prodId, title, details, amount, pickUp, timeAvailable;
+    public String uID, restaurantName, type, image, prodId, title, details, amount, pickUp, timeAvailable;
 
     // You need this empty constructor to be able to get data from the realtime database
     public ProductDatabase(){};
 
-    public ProductDatabase(String userId, String category, String imageUrl, String productID, String name, String desc, String portions, String collect, String duration)
+    public ProductDatabase(String userId, String restName, String category, String imageUrl, String productID, String name, String desc, String portions, String collect, String duration)
     {
         this.uID = userId;
+        this.restaurantName = restName;
         this.type = category;
         this.image = imageUrl;
         this.prodId = productID;
@@ -18,6 +19,14 @@ public class ProductDatabase {
         this.amount = portions;
         this.pickUp = collect;
         this.timeAvailable = duration;
+    }
+
+    public String getRestaurantName() {
+        return restaurantName;
+    }
+
+    public void setRestaurantName(String restaurantName) {
+        this.restaurantName = restaurantName;
     }
 
     public String getProdId() {

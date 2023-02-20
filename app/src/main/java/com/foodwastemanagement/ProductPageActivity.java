@@ -1,16 +1,26 @@
 package com.foodwastemanagement;
 
+import static androidx.constraintlayout.helper.widget.MotionEffect.TAG;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SearchView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.appcompat.widget.Toolbar;
+import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
 
 import com.firebase.ui.database.FirebaseRecyclerAdapter;
 import com.firebase.ui.database.FirebaseRecyclerOptions;
@@ -25,12 +35,16 @@ public class  ProductPageActivity extends AppCompatActivity {
     DatabaseReference productReference;
     private RecyclerView recyclerView;
     private FirebaseAuth firebaseAuth;
+    private Button searchButtonCategory, searchButtonLocation, searchButtonProduct;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_product_page);
 
+        searchButtonCategory = findViewById(R.id.searchButton);
+        searchButtonLocation = findViewById(R.id.searchButtonLoc);
+        searchButtonProduct = findViewById(R.id.searchButtonName);
         recyclerView = findViewById(R.id.recyclerProducts);
         recyclerView.setHasFixedSize(true);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -54,7 +68,10 @@ public class  ProductPageActivity extends AppCompatActivity {
                     {
                         Picasso.get().load(model.getImage()).into(holder.imageView);
                         holder.name.setText(model.getTitle());
-                        holder.desc.setText(model.getDetails());
+                        holder.city.setText("Location: " + model.getPickUp());
+                        holder.restName.setText("From: " + model.getRestaurantName());
+
+
 
                         holder.itemView.setOnClickListener(new View.OnClickListener() {
                             @Override
@@ -64,6 +81,40 @@ public class  ProductPageActivity extends AppCompatActivity {
                                 startActivity(intent);
                             }
                         });
+
+                        holder.restName.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View v) {
+                                Intent intent = new Intent(ProductPageActivity.this, RestaurantProfileViewForOrgActivity.class);
+                                intent.putExtra("uID", model.getuID());
+                                startActivity(intent);
+                            }
+                        });
+
+                        searchButtonCategory.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View v) {
+                                Intent intent = new Intent(ProductPageActivity.this, SearchActivity.class);
+                                startActivity(intent);
+                            }
+                        });
+
+                        searchButtonLocation.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View v) {
+                                Intent intent = new Intent(ProductPageActivity.this, SearchActivityLocation.class);
+                                startActivity(intent);
+                            }
+                        });
+
+                        searchButtonProduct.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View v) {
+                                Intent intent = new Intent(ProductPageActivity.this, SearchActivityProduct.class);
+                                startActivity(intent);
+                            }
+                        });
+
                     }
 
                     @NonNull
