@@ -36,7 +36,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_margin="15dp"
-            android:background="@color/light_gray"
+            android:background="#D3D3D3"
             android:padding="20dp">
 
             <TextView
@@ -44,7 +44,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:hint="Organisation name"
-                android:textSize="25sp" />
+                android:textSize="35sp" />
 
             <View
                 android:id="@+id/line1"
@@ -61,7 +61,7 @@
                 android:layout_below="@id/line1"
                 android:layout_marginTop="80dp"
                 android:hint="Organisations Email"
-                android:textSize="25sp" />
+                android:textSize="35sp" />
 
             <View
                 android:id="@+id/line2"
@@ -78,7 +78,7 @@
                 android:layout_below="@id/line2"
                 android:layout_marginTop="80dp"
                 android:hint="The organisations phone number"
-                android:textSize="25sp" />
+                android:textSize="35sp" />
 
             <View
                 android:id="@+id/line3"
@@ -95,7 +95,7 @@
                 android:layout_below="@id/line3"
                 android:layout_marginTop="80dp"
                 android:hint="Organisations city of location"
-                android:textSize="25sp" />
+                android:textSize="35sp" />
 
             <View
                 android:id="@+id/line4"
@@ -112,7 +112,7 @@
                 android:layout_below="@id/line4"
                 android:layout_marginTop="80dp"
                 android:hint="About the organisation"
-                android:textSize="25sp" />
+                android:textSize="35sp" />
 
         </RelativeLayout>
 
@@ -121,10 +121,11 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:text="Aquire donated food"
-            android:textSize="20sp"
+            android:textSize="30sp"
+            android:textColor="@color/black"
             android:backgroundTint="@color/yellow"
             android:layout_margin="60dp"
-            android:padding="25dp"/>
+            android:padding="35dp"/>
 
     </LinearLayout>
 

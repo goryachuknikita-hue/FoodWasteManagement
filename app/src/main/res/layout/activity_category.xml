@@ -4,118 +4,133 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+
     tools:context=".CategoryActivity">
 
     <TextView
         android:id="@+id/clickVegan"
-        android:layout_width="183dp"
-        android:layout_height="48dp"
+        android:layout_width="376dp"
+        android:layout_height="95dp"
+        android:layout_marginRight="20dp"
+        android:background="@drawable/border"
         android:clickable="true"
         android:text="Vegan"
         android:textAlignment="center"
-        android:textSize="30sp"
+        android:textSize="50sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.731"
+        app:layout_constraintHorizontal_bias="0.882"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.962" />
+        app:layout_constraintVertical_bias="0.973" />
 
     <TextView
         android:id="@+id/clickVegetarian"
-        android:layout_width="183dp"
-        android:layout_height="48dp"
+        android:layout_width="376dp"
+        android:layout_height="95dp"
+        android:layout_marginRight="20dp"
+        android:background="@drawable/border"
         android:clickable="true"
         android:text="Vegetarian"
         android:textAlignment="center"
-        android:textSize="30sp"
+        android:textSize="50sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.731"
+        app:layout_constraintHorizontal_bias="0.875"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.866" />
+        app:layout_constraintVertical_bias="0.871" />
 
     <TextView
         android:id="@+id/clickMeat"
-        android:layout_width="183dp"
-        android:layout_height="48dp"
+        android:layout_width="376dp"
+        android:layout_height="95dp"
+        android:layout_marginRight="20dp"
+        android:background="@drawable/border"
         android:clickable="true"
         android:text="Meat/Poultry"
         android:textAlignment="center"
-        android:textSize="30sp"
+        android:textSize="50sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.85"
+        app:layout_constraintHorizontal_bias="0.875"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.77" />
+        app:layout_constraintVertical_bias="0.779" />
 
     <TextView
         android:id="@+id/clickFruits"
-        android:layout_width="183dp"
-        android:layout_height="48dp"
+        android:layout_width="376dp"
+        android:layout_height="95dp"
+        android:background="@drawable/border"
         android:clickable="true"
         android:text="Fruits"
         android:textAlignment="center"
-        android:textSize="30sp"
+        android:textSize="50sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.731"
+        app:layout_constraintHorizontal_bias="0.83"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.301" />
+        app:layout_constraintVertical_bias="0.296" />
 
     <TextView
         android:id="@+id/clickSeafood"
-        android:layout_width="183dp"
-        android:layout_height="48dp"
+        android:layout_width="376dp"
+        android:layout_height="95dp"
+        android:layout_marginRight="20dp"
+        android:background="@drawable/border"
         android:clickable="true"
         android:text="Seafood"
         android:textAlignment="center"
-        android:textSize="30sp"
+        android:textSize="50sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.731"
+        app:layout_constraintHorizontal_bias="0.87"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.682" />
+        app:layout_constraintVertical_bias="0.681" />
 
     <TextView
         android:id="@+id/clickStarch"
-        android:layout_width="183dp"
-        android:layout_height="48dp"
+        android:layout_width="376dp"
+        android:layout_height="95dp"
+        android:layout_marginRight="20dp"
+        android:background="@drawable/border"
         android:clickable="true"
         android:text="Starch"
         android:textAlignment="center"
-        android:textSize="30sp"
+        android:textSize="50sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.731"
+        app:layout_constraintHorizontal_bias="0.86"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.485" />
+        app:layout_constraintVertical_bias="0.483" />
 
     <TextView
         android:id="@+id/clickDiary"
-        android:layout_width="183dp"
-        android:layout_height="48dp"
+        android:layout_width="376dp"
+        android:layout_height="95dp"
+        android:layout_marginRight="20dp"
+        android:background="@drawable/border"
         android:clickable="true"
         android:text="Diary"
         android:textAlignment="center"
-        android:textSize="30sp"
+        android:textSize="50sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.731"
+        app:layout_constraintHorizontal_bias="0.856"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.394" />
+        app:layout_constraintVertical_bias="0.385" />
 
     <TextView
         android:id="@+id/textView10"
         android:layout_width="436dp"
         android:layout_height="58dp"
         android:text="Donate your food"
+        android:background="@drawable/border"
         android:textAlignment="center"
         android:textSize="40sp"
         android:textStyle="bold|italic"
@@ -127,14 +142,14 @@
 
     <ImageView
         android:id="@+id/imageView"
-        android:layout_width="140dp"
-        android:layout_height="78dp"
+        android:layout_width="138dp"
+        android:layout_height="94dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.317"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.197"
+        app:layout_constraintVertical_bias="0.215"
         app:srcCompat="@drawable/vegetable" />
 
     <ImageView
@@ -224,17 +239,18 @@
     <TextView
         android:id="@+id/textView11"
         android:layout_width="431dp"
-        android:layout_height="38dp"
+        android:layout_height="100dp"
         android:text="Select a category of food to donate"
         android:textAlignment="center"
-        android:textSize="23sp"
+        android:textSize="40sp"
         android:textStyle="bold|italic"
+        android:background="@drawable/border"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.485"
+        app:layout_constraintHorizontal_bias="0.536"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.147" />
+        app:layout_constraintVertical_bias="0.127" />
 
     <ImageView
         android:id="@+id/imageView15"
@@ -250,31 +266,35 @@
 
     <TextView
         android:id="@+id/clickVegetables"
-        android:layout_width="183dp"
-        android:layout_height="48dp"
+        android:layout_width="376dp"
+        android:layout_height="95dp"
         android:clickable="true"
         android:text="Vegetables"
+        android:layout_marginRight="20dp"
         android:textAlignment="center"
-        android:textSize="30sp"
+        android:textSize="50sp"
+        android:background="@drawable/border"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.731"
+        app:layout_constraintHorizontal_bias="0.855"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.21" />
+        app:layout_constraintVertical_bias="0.22" />
 
     <TextView
         android:id="@+id/clickPulses"
-        android:layout_width="183dp"
-        android:layout_height="48dp"
+        android:layout_width="376dp"
+        android:layout_height="95dp"
+        android:layout_marginRight="20dp"
+        android:background="@drawable/border"
         android:clickable="true"
         android:text="Pulses"
         android:textAlignment="center"
-        android:textSize="30sp"
+        android:textSize="50sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.731"
+        app:layout_constraintHorizontal_bias="0.867"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.586" />
+        app:layout_constraintVertical_bias="0.581" />
 </androidx.constraintlayout.widget.ConstraintLayout>

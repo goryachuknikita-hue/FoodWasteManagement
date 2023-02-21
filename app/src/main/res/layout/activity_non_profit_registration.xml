@@ -20,19 +20,21 @@
             android:layout_width="552dp"
             android:layout_height="61dp"
             android:layout_marginTop="30dp"
+            android:background="@drawable/border2"
+            android:layout_marginLeft="276dp"
             android:text="Please Enter Your Account Details Here"
             android:textAlignment="center"
-            android:textAppearance="@style/TextAppearance.AppCompat.Headline"/>
+            android:textAppearance="@style/TextAppearance.AppCompat.Headline" />
 
         <TextView
             android:id="@+id/textView2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/textView"
+            android:layout_marginLeft="276dp"
             android:text="Organisations Name"
             android:padding="6dp"
-            android:textSize="16sp"
-            android:textStyle="bold"
+            android:textSize="20sp"
             android:layout_marginTop="50dp"/>
 
         <EditText
@@ -41,11 +43,12 @@
             android:layout_height="58dp"
             android:layout_below="@+id/textView2"
             android:layout_marginTop="7dp"
+            android:layout_marginLeft="276dp"
             android:hint="Write your organistaions name here"
+            android:background="@drawable/border2"
             android:inputType="textPersonName"
             android:padding="6dp"
-            android:textSize="16sp"
-            android:background="@drawable/border"/>
+            android:textSize="20sp" />
 
         <TextView
             android:id="@+id/textView3"
@@ -53,8 +56,9 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/editText"
             android:text="Email Address"
+            android:layout_marginLeft="276dp"
             android:padding="6dp"
-            android:textSize="16sp"
+            android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginTop="50dp"/>
 
@@ -65,10 +69,11 @@
             android:layout_below="@+id/textView3"
             android:layout_marginTop="7dp"
             android:hint="Your Organisations Email Address"
+            android:layout_marginLeft="276dp"
             android:inputType="textEmailAddress"
             android:padding="6dp"
-            android:textSize="16sp"
-            android:background="@drawable/border"
+            android:textSize="20sp"
+            android:background="@drawable/border2"
             tools:ignore="DuplicateIds" />
 
         <TextView
@@ -77,8 +82,9 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/editText2"
             android:text="Account Password"
+            android:layout_marginLeft="276dp"
             android:padding="6dp"
-            android:textSize="16sp"
+            android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginTop="50dp"/>
 
@@ -89,10 +95,11 @@
             android:layout_below="@+id/textView4"
             android:layout_marginTop="7dp"
             android:hint="Your Account Password"
+            android:layout_marginLeft="276dp"
             android:inputType="textPassword"
             android:padding="6dp"
-            android:textSize="16sp"
-            android:background="@drawable/border"
+            android:textSize="20sp"
+            android:background="@drawable/border2"
             tools:ignore="DuplicateIds" />
 
         <TextView
@@ -101,6 +108,7 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/editText3"
             android:text="Business Phone Number"
+            android:layout_marginLeft="276dp"
             android:padding="6dp"
             android:textSize="16sp"
             android:textStyle="bold"
@@ -113,10 +121,11 @@
             android:layout_below="@+id/textView5"
             android:layout_marginTop="7dp"
             android:hint="Your business phone number"
+            android:layout_marginLeft="276dp"
             android:inputType="phone"
             android:padding="6dp"
-            android:textSize="16sp"
-            android:background="@drawable/border"
+            android:textSize="20sp"
+            android:background="@drawable/border2"
             tools:ignore="DuplicateIds" />
 
         <TextView
@@ -126,6 +135,7 @@
             android:layout_below="@+id/editText4"
             android:text="City"
             android:padding="6dp"
+            android:layout_marginLeft="276dp"
             android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginTop="50dp"/>
@@ -137,10 +147,11 @@
             android:layout_below="@+id/textView6"
             android:layout_marginTop="7dp"
             android:hint="Your organisations city location"
+            android:layout_marginLeft="276dp"
             android:inputType="text"
             android:padding="6dp"
-            android:textSize="16sp"
-            android:background="@drawable/border"
+            android:textSize="20sp"
+            android:background="@drawable/border2"
             tools:ignore="DuplicateIds" />
 
         <TextView
@@ -150,6 +161,7 @@
             android:layout_below="@+id/editText5"
             android:text="Description"
             android:padding="6dp"
+            android:layout_marginLeft="276dp"
             android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginTop="50dp"/>
@@ -162,20 +174,22 @@
             android:layout_marginTop="7dp"
             android:hint="Tell us about the work your organisation does"
             android:inputType="textMultiLine|text"
+            android:layout_marginLeft="276dp"
             android:padding="6dp"
-            android:textSize="16sp"
-            android:background="@drawable/border"
+            android:textSize="20sp"
+            android:background="@drawable/border2"
             tools:ignore="DuplicateIds" />
 
         <Button
+            android:id="@+id/profButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="70dp"
-            android:layout_marginRight="70dp"
-            android:id="@+id/profButton"
             android:layout_below="@+id/editText6"
-            android:layout_marginTop="50dp"
-            android:text="Set Up Profile"/>
+            android:layout_marginLeft="70dp"
+            android:layout_marginTop="49dp"
+            android:textSize="20sp"
+            android:layout_marginRight="70dp"
+            android:text="Set Up Profile" />
 
         <ProgressBar
             android:layout_width="match_parent"

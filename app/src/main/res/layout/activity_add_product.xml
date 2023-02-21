@@ -6,49 +6,73 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".AddProduct">
+    android:background="#D3D3D3"
+    android:clipToPadding="false"
+    android:scrollbarStyle="insideOverlay"
+    android:visibility="visible"
+    tools:context=".AddProduct"
+    tools:visibility="visible">
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        android:visibility="visible"
+        tools:visibility="visible">
+
         <ImageView
             android:id="@+id/productimage"
             android:layout_width="300dp"
             android:layout_height="230dp"
             android:layout_centerHorizontal="true"
-            android:layout_marginTop="40dp"
-            android:cropToPadding="false"
+            android:layout_marginTop="45dp"
+            android:background="@drawable/border"
+            android:clickable="true"
             android:contentDescription="Enter How Much Cookies You Want"
-            android:clickable="true">
+            android:hint="Add image here"
+            android:cropToPadding="false">
 
         </ImageView>
+
+        <TextView
+            android:id="@+id/textview1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/border" />
 
         <EditText
             android:id="@+id/productname"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/productimage"
-            android:layout_marginTop="10dp"
-            android:padding="22dp"
             android:layout_marginLeft="40dp"
+            android:layout_marginTop="7dp"
             android:layout_marginRight="40dp"
-            android:inputType="textMultiLine"
+            android:background="@drawable/border"
             android:hint="Product Name"
-            android:textSize="17dp"
-            tools:ignore="UnknownId" />
+
+            android:inputType="textMultiLine"
+            android:padding="22dp"
+
+            android:textSize="30dp"
+            android:visibility="visible"
+            tools:ignore="UnknownId"
+            tools:visibility="visible" />
 
         <EditText
             android:id="@+id/productdesc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/productname"
-            android:layout_marginTop="10dp"
-            android:padding="22dp"
             android:layout_marginLeft="40dp"
+            android:layout_marginTop="10dp"
             android:layout_marginRight="40dp"
-            android:inputType="textMultiLine"
+            android:background="@drawable/border"
             android:hint="Product Description"
-            android:textSize="17dp"
+
+            android:inputType="textMultiLine"
+            android:padding="22dp"
+            android:textSize="30dp"
+            android:visibility="visible"
             tools:ignore="UnknownId" />
 
         <EditText
@@ -56,13 +80,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/productdesc"
-            android:layout_marginTop="10dp"
-            android:padding="22dp"
             android:layout_marginLeft="40dp"
+            android:layout_marginTop="10dp"
             android:layout_marginRight="40dp"
-            android:inputType="textMultiLine"
+            android:background="@drawable/border"
+
             android:hint="How many portions will be donated"
-            android:textSize="17dp"
+            android:inputType="textMultiLine"
+            android:padding="22dp"
+            android:textSize="30dp"
             tools:ignore="UnknownId" />
 
         <EditText
@@ -70,13 +96,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/portions"
-            android:layout_marginTop="10dp"
-            android:padding="22dp"
             android:layout_marginLeft="40dp"
+            android:layout_marginTop="10dp"
             android:layout_marginRight="40dp"
-            android:inputType="textMultiLine"
+
+            android:background="@drawable/border"
             android:hint="The Pickup Location"
-            android:textSize="17dp"
+            android:inputType="textMultiLine"
+            android:padding="22dp"
+            android:textSize="30dp"
             tools:ignore="UnknownId" />
 
         <EditText
@@ -84,13 +112,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/pickup"
-            android:layout_marginTop="10dp"
-            android:padding="22dp"
             android:layout_marginLeft="40dp"
+            android:layout_marginTop="10dp"
             android:layout_marginRight="40dp"
-            android:inputType="textMultiLine"
+            android:color="#FDDAB6"
+
+            android:background="@drawable/border"
             android:hint="How long it will be up for"
-            android:textSize="17dp"
+            android:inputType="textMultiLine"
+            android:padding="22dp"
+            android:textSize="30dp"
             tools:ignore="UnknownId" />
 
         <Button
@@ -99,13 +130,15 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/time"
             android:layout_marginLeft="70dp"
-            android:layout_marginRight="70dp"
             android:layout_marginTop="5dp"
-            android:padding="22dp"
-            android:text="Upload your food"
-            android:textSize="12sp"
+            android:layout_marginRight="70dp"
+
             android:backgroundTint="@color/orange"
-            android:textColor="@color/black"/>
+            android:padding="22dp"
+
+            android:text="Upload your food"
+            android:textColor="@color/black"
+            android:textSize="25sp" />
 
     </RelativeLayout>
 

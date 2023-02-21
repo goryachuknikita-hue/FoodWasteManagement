@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:tools="http://schemas.android.com/tools"
+    android:background="#D3D3D3"
     tools:context=".SearchActivity">
 
     <RelativeLayout
@@ -18,8 +19,8 @@
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_marginTop="10dp"
-            android:background="@android:color/transparent"
             android:hint="Category Search"
+            android:background="@drawable/border4"
             android:padding="12dp"
             android:textSize="18sp" />
 

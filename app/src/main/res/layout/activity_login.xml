@@ -5,25 +5,29 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".AfterRegistration"
+    android:padding="75dp"
     android:background="@color/orange">
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:layout_centerVertical="true"
-        android:padding="15dp"
-        android:layout_margin="15dp"
-        android:background="@color/light_gray">
+        android:background="@color/orange"
+        android:padding="100dp">
 
 
         <TextView
             android:id="@+id/textView"
-            android:layout_width="552dp"
-            android:layout_height="61dp"
-            android:layout_marginTop="30dp"
+            android:layout_width="600dp"
+            android:layout_height="100dp"
+            android:layout_alignParentTop="true"
+            android:layout_marginStart="50dp"
+            android:layout_marginTop="100dp"
+            android:layout_marginEnd="5dp"
             android:text="Please Enter Your Login Details Here"
             android:textAlignment="center"
-            android:textAppearance="@style/TextAppearance.AppCompat.Headline"/>
+            android:textAppearance="@style/TextAppearance.AppCompat.Headline"
+            android:textSize="40dp" />
 
 
         <TextView
@@ -31,74 +35,78 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/textView"
-            android:text="Email Address"
-            android:padding="6dp"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginTop="50dp"/>
+            android:layout_marginTop="50dp"
+            android:padding="10dp"
+            android:textSize="30sp"
+            android:textStyle="bold" />
 
         <EditText
             android:id="@+id/editText"
             android:layout_width="543dp"
             android:layout_height="58dp"
-            android:layout_below="@+id/textView2"
-            android:layout_marginTop="7dp"
+            android:layout_below="@+id/textView"
+            android:layout_marginLeft="95dp"
+            android:layout_marginTop="280dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/border4"
             android:hint="Your Account Email Address"
             android:inputType="textEmailAddress"
-            android:padding="6dp"
-            android:textSize="16sp"
-            android:background="@drawable/border"
-            tools:ignore="DuplicateIds" />
+            android:padding="15dp"
+            android:textSize="20sp"/>
 
         <TextView
             android:id="@+id/textView3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/editText"
-            android:text="Account Password"
+            android:layout_marginTop="50dp"
             android:padding="6dp"
             android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginTop="50dp"/>
+            android:textStyle="bold" />
+
 
         <EditText
             android:id="@+id/editText2"
             android:layout_width="543dp"
-            android:layout_height="58dp"
+            android:layout_height="60dp"
             android:layout_below="@+id/textView3"
-            android:layout_marginTop="7dp"
+            android:layout_marginLeft="95dp"
+            android:layout_marginTop="450dp"
+            android:background="@drawable/border4"
             android:hint="Your Account Password"
             android:inputType="textPassword"
-            android:padding="6dp"
-            android:textSize="16sp"
-            android:background="@drawable/border"
+            android:padding="15dp"
+            android:textSize="20sp"
             tools:ignore="DuplicateIds" />
 
         <Button
+            android:id="@+id/profButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_below="@+id/editText2"
             android:layout_marginLeft="70dp"
             android:layout_marginRight="70dp"
-            android:id="@+id/profButton"
-            android:layout_below="@+id/editText2"
-            android:layout_marginTop="50dp"
-            android:text="Login"/>
+            android:background="@color/white"
+            android:text="Login"
+            android:textColor="@color/black" />
 
         <ProgressBar
+            android:id="@+id/progressBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/progressBar"
             android:layout_centerHorizontal="true"
             android:layout_centerVertical="true"
             android:elevation="10dp"
-            android:visibility="gone"/>
+            android:visibility="gone" />
 
         <Spinner
             android:id="@+id/spinner"
-            android:layout_width="207dp"
-            android:layout_height="48dp"
-            tools:layout_editor_absoluteX="161dp"
-            tools:layout_editor_absoluteY="175dp"/>
+            android:layout_width="300dp"
+            android:layout_height="39dp"
+            android:layout_above="@id/textView"
+            android:layout_marginLeft="50dp"
+            android:layout_marginTop="100dp"
+            tools:layout_editor_absoluteX="160dp"
+            tools:layout_editor_absoluteY="15dp" />
 
     </RelativeLayout>
 

@@ -4,14 +4,15 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#D3D3D3"
     tools:context=".ProductInformationActivity">
 
     <ImageView
         android:id="@+id/productimageinfo"
         android:layout_width="match_parent"
         android:layout_height="250dp"
-        android:layout_marginTop="20dp"
         android:layout_marginLeft="10dp"
+        android:layout_marginTop="200dp"
         android:layout_marginRight="10dp"
         android:scaleType="centerCrop" />
 
@@ -19,12 +20,12 @@
         android:id="@+id/productnameinfo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/productimageinfo"
         android:layout_marginLeft="10dp"
         android:layout_marginRight="10dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="600dp"
         android:text="Product name"
-        android:textSize="15sp"
+        android:background="@drawable/border3"
+        android:textSize="35sp"
         android:padding="5dp"
         android:gravity="center"/>
 
@@ -32,25 +33,25 @@
         android:id="@+id/productdescinfo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/productnameinfo"
         android:layout_marginLeft="10dp"
         android:layout_marginRight="10dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="680dp"
         android:text="Product description"
-        android:textSize="15sp"
-        android:padding="10dp"
+        android:background="@drawable/border3"
+        android:textSize="35sp"
+        android:padding="5dp"
         android:gravity="center"/>
 
     <TextView
         android:id="@+id/productportioninfo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/productdescinfo"
         android:layout_marginLeft="10dp"
         android:layout_marginRight="10dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="760dp"
         android:text="Portions being donated"
-        android:textSize="15sp"
+        android:background="@drawable/border3"
+        android:textSize="35sp"
         android:padding="5dp"
         android:gravity="center"/>
 
@@ -58,12 +59,12 @@
         android:id="@+id/productpickupinfo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/productportioninfo"
         android:layout_marginLeft="10dp"
         android:layout_marginRight="10dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="840dp"
         android:text="Pick-up location for the food"
-        android:textSize="15sp"
+        android:background="@drawable/border3"
+        android:textSize="35sp"
         android:padding="5dp"
         android:gravity="center"/>
 
@@ -71,37 +72,36 @@
         android:id="@+id/producttimeinfo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/productpickupinfo"
         android:layout_marginLeft="10dp"
         android:layout_marginRight="10dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="920dp"
         android:text="Time the product will be up for"
-        android:textSize="15sp"
+        android:background="@drawable/border3"
+        android:textSize="35sp"
         android:padding="5dp"
         android:gravity="center"/>
 
     <Button
         android:id="@+id/orderbutton"
         android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:layout_below="@+id/producttimeinfo"
+        android:layout_height="75dp"
         android:layout_marginLeft="70dp"
+        android:layout_marginTop="1050dp"
         android:layout_marginRight="70dp"
-        android:layout_marginTop="30dp"
-        android:padding="10dp"
-        android:text="Accept Food"/>
+        android:padding="5dp"
+        android:text="Accept Food"
+        android:textSize="35dp" />
 
     <TextView
         android:id="@+id/message"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/orderbutton"
         android:layout_marginLeft="40dp"
+        android:layout_marginTop="1150dp"
         android:layout_marginRight="40dp"
-        android:layout_marginTop="20dp"
-        android:text="*When accepting donated food, you agree to accept all tha available portions."
-        android:textSize="10sp"
+        android:gravity="center"
         android:padding="5dp"
-        android:gravity="center"/>
+        android:text="*When accepting donated food, you agree to accept all the available portions."
+        android:textSize="35sp" />
 
 </RelativeLayout>

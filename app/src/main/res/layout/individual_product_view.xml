@@ -7,57 +7,60 @@
     android:layout_marginTop="20dp"
     android:layout_marginStart="15dp"
     android:layout_marginEnd="15dp"
+    android:background="@color/black"
     app:cardUseCompatPadding="true"
     app:cardCornerRadius="10dp">
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="544dp"
+        android:background="#D3D3D3"
         android:padding="5dp">
 
         <ImageView
             android:id="@+id/product_image"
             android:layout_width="match_parent"
             android:layout_height="175dp"
-            android:scaleType="fitXY"
-            />
+            android:background="@drawable/border4"
+            android:scaleType="fitXY" />
 
         <TextView
             android:id="@+id/product_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_below="@+id/product_image"
+            android:layout_marginTop="50dp"
+            android:background="@drawable/border4"
             android:hint="Product Name"
             android:textAlignment="center"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_below="@+id/product_image"
-            android:layout_marginTop="20dp"
-            />
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
         <TextView
             android:id="@+id/product_city"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_below="@+id/product_name"
+            android:layout_marginTop="50dp"
+            android:background="@drawable/border4"
             android:hint="Location Of Product"
             android:textAlignment="center"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_below="@+id/product_name"
-            android:layout_marginTop="10dp"
-            />
+            android:textSize="30sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/rest_name"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:hint="Restaurants name"
-            android:textAlignment="center"
-            android:textSize="20sp"
-            android:textStyle="bold"
             android:layout_below="@+id/product_city"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="50dp"
+            android:background="@drawable/border4"
             android:clickable="true"
+            android:hint="Restaurants name"
             android:padding="5dp"
-            />
+            android:textAlignment="center"
+            android:textSize="30sp"
+            android:textStyle="bold" />
 
     </RelativeLayout>
 

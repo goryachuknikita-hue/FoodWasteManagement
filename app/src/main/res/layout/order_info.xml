@@ -4,10 +4,11 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="1000dp"
+    android:background="#D3D3D3"
     android:orientation="vertical">
 
     <ImageView
-        android:layout_width="55dp"
+        android:layout_width="65dp"
         android:layout_height="80dp"
         android:id="@+id/imageView"
         android:src="@drawable/order"/>
@@ -17,7 +18,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_toEndOf="@+id/imageView"
-        android:textSize="16sp"
+        android:background="@drawable/border4"
+        android:textSize="30sp"
         android:text="Name"/>
 
     <TextView
@@ -25,8 +27,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/prodname"
+        android:layout_marginTop="40dp"
         android:layout_toEndOf="@+id/imageView"
-        android:textSize="16sp"
+        android:background="@drawable/border4"
+        android:textSize="30sp"
         android:text="Organisation Name"/>
 
     <TextView
@@ -35,7 +39,9 @@
         android:layout_height="wrap_content"
         android:layout_below="@+id/orgname"
         android:layout_toEndOf="@+id/imageView"
-        android:textSize="16sp"
+        android:layout_marginTop="50dp"
+        android:background="@drawable/border4"
+        android:textSize="30sp"
         android:text="Organisation's Phone Number"/>
 
     <Button
@@ -43,13 +49,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/orgphone"
-        android:text="Order completed"
-        android:textSize="11sp"
-        android:layout_marginLeft="70dp"
+        android:layout_marginLeft="100dp"
+        android:layout_marginTop="40dp"
         android:layout_marginRight="120dp"
-        android:padding="0dp"/>
-
-
+        android:padding="0dp"
+        android:text="Order completed"
+        android:textColor="@color/black"
+        android:textSize="30sp" />
 
 
 </RelativeLayout>
