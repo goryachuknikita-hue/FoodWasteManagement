@@ -1,11 +1,14 @@
 package com.foodwastemanagement;
 
 
+import static androidx.constraintlayout.helper.widget.MotionEffect.TAG;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.util.Patterns;
 import android.view.View;
 import android.widget.Button;
@@ -18,9 +21,16 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 
 import java.text.BreakIterator;
+
+import javax.xml.validation.Validator;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -28,41 +38,7 @@ public class LoginActivity extends AppCompatActivity {
     private ProgressBar progBar;
     private FirebaseAuth loginProfile;
     Button loginButton;
-    //Spinner spinner;
-
-    /*protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_login);
-        password = (EditText) findViewById(R.id.editText2);
-        email = (EditText) findViewById(R.id.editText);
-        loginButton = (Button) findViewById(R.id.profButton);
-
-        loginProfile = FirebaseAuth.getInstance();
-        //spinner = (Spinner) findViewById(R.id.spinner);
-        //ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.usertype, androidx.appcompat.R.layout.support_simple_spinner_dropdown_item);
-        //spinner.setAdapter(adapter);
-        loginButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String item = spinner.getSelectedItem().toString();
-                BreakIterator editText2 = null;
-                if (email.getText().toString().equals("admin") && editText2.getText().toString().equals("admin") && item.equals("admin")) {
-                    Intent intent = new Intent(LoginActivity.this, OrganisationProfileActivity.class);
-                    startActivity(intent);
-                } else if (password.getText().toString().equals("admin") && editText2.getText().toString().equals("admin") && item.equals("user")) {
-                    Intent intent = new Intent(LoginActivity.this, OrganisationProfileActivity.class);
-                    startActivity(intent);
-                } else {
-                    Toast.makeText(getApplicationContext(), "Error", Toast.LENGTH_LONG).show();
-                }
-            }
-
-            private Object getText() {
-                return null;
-            }
-        });
-    }*/
-
+    DatabaseReference profileRestReference, profileOrgReference;
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -105,10 +81,40 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
                 if (task.isSuccessful()) {
-                    Toast.makeText(LoginActivity.this, "You have successfully logged in", Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(LoginActivity.this, OrganisationProfileActivity.class);
-                    startActivity(intent);
-                } else {
+
+                    String uid = task.getResult().getUser().getUid();
+                    profileRestReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference().child("Registered Restaurants");
+                    profileOrgReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference().child("Registered Organisations");
+                    DatabaseReference uidRefRest = profileRestReference.child(uid);
+                    ValueEventListener eventListener = new ValueEventListener() {
+                        @Override
+                        public void onDataChange(@NonNull DataSnapshot snapshot) {
+                            if(snapshot.exists())
+                            {
+                                Toast.makeText(LoginActivity.this, "You have successfully logged in", Toast.LENGTH_SHORT).show();
+                                Intent intent = new Intent(LoginActivity.this, ProfileActivity.class);
+                                startActivity(intent);
+                            }
+                            else if(!snapshot.exists())
+                            {
+                                Toast.makeText(LoginActivity.this, "You have successfully logged in", Toast.LENGTH_SHORT).show();
+                                Intent intent = new Intent(LoginActivity.this, OrganisationProfileActivity.class);
+                                startActivity(intent);
+                            }
+                            else
+                            {
+                                Toast.makeText(LoginActivity.this, "Could Not Find Your Account", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+
+                        @Override
+                        public void onCancelled(@NonNull DatabaseError error) {
+
+                        }
+                    };
+                    uidRefRest.addListenerForSingleValueEvent(eventListener);
+                }
+                else {
                     Toast.makeText(LoginActivity.this, "Email or Password may be incorrect or account doesn't exsist. Try again.", Toast.LENGTH_SHORT).show();
                 }
                 progBar.setVisibility(View.GONE);

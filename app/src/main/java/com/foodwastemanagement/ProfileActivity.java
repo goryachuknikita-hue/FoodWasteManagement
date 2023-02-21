@@ -37,6 +37,7 @@ import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
 import com.squareup.picasso.Picasso;
 
+import java.util.List;
 import java.util.UUID;
 
 public class ProfileActivity extends AppCompatActivity {
@@ -47,11 +48,11 @@ public class ProfileActivity extends AppCompatActivity {
     private Uri prodUri;
     private StorageReference refForProfileImage;
     FirebaseAuth auth, getAuth;
-    private ListView listView;
+    private ListView listViewOrders, listViewProducts;
     FirebaseListAdapter adapter;
     Button donate;
     private final int REQ_CODE = 1000;
-    String prodId = "", prodName = "", orgName = "", orgPhone = "", orderProdId = "";
+    String prodId = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,7 +71,8 @@ public class ProfileActivity extends AppCompatActivity {
         donate = findViewById(R.id.donateButton);
         profileImage = (ImageView) findViewById(R.id.imageView1);
 
-        listView = (ListView) findViewById(R.id.orderListView);
+        listViewOrders = (ListView) findViewById(R.id.orderListView);
+        listViewProducts = (ListView) findViewById(R.id.productsListView);
 
         profileImage.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -125,8 +127,10 @@ public class ProfileActivity extends AppCompatActivity {
                                 {
                                     for(DataSnapshot ds : snapshot.getChildren())
                                     {
+                                        
                                        prodId = ds.child("prodId").getValue(String.class);
                                        //Log.d(TAG, "prodId: " + prodId);
+                                       fetchProducts(prodId);
                                        DatabaseReference ordersReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Orders");
                                        Query checkProdIdOrder = ordersReference.orderByChild("prodId").equalTo(prodId);
                                        checkProdIdOrder.addListenerForSingleValueEvent(new ValueEventListener() {
@@ -166,7 +170,7 @@ public class ProfileActivity extends AppCompatActivity {
 
                                                            }
                                                        };
-                                                       listView.setAdapter(adapter);
+                                                       listViewOrders.setAdapter(adapter);
                                                        adapter.startListening();
 
                                                        /*orderProdId = ds.child("prodId").getValue(String.class);
@@ -215,6 +219,39 @@ public class ProfileActivity extends AppCompatActivity {
                 startActivity(new Intent(ProfileActivity.this, CategoryActivity.class));
             }
         });
+    }
+
+    private void fetchProducts(String prodId)
+    {
+        DatabaseReference productsReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Products");
+        FirebaseListOptions<ProductDatabase> options = new FirebaseListOptions.Builder<ProductDatabase>()
+                .setLayout(R.layout.product_info_uploaded)
+                .setQuery(productsReference, ProductDatabase.class)
+                .build();
+        adapter = new FirebaseListAdapter(options) {
+            @Override
+            protected void populateView(@NonNull View v, @NonNull Object model, int position)
+            {
+                TextView pName = v.findViewById(R.id.pName);
+                TextView amount = v.findViewById(R.id.amount);
+                Button remove = v.findViewById(R.id.remove);
+
+                ProductDatabase product = (ProductDatabase) model;
+                pName.setText("Product name: " + product.getTitle().toString());
+                amount.setText("The amount of portions: " + product.getAmount().toString());
+
+                remove.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v)
+                    {
+                        deleteOrderFromDatabase(prodId);
+                    }
+                });
+
+            }
+        };
+        listViewProducts.setAdapter(adapter);
+        adapter.startListening();
     }
 
     private void chooseImageGallery()

@@ -3,6 +3,7 @@ package com.foodwastemanagement;
 public class EnterOrganisationData
 {
     public String title, phone, location, description;
+    public String profileImage;
 
     // You need this empty constructor to be able to get data from the realtime database
     public EnterOrganisationData(){};
@@ -13,6 +14,14 @@ public class EnterOrganisationData
         this.phone = ponNum;
         this.location = c;
         this.description = desc;
+    }
+
+    public String getProfileImage() {
+        return profileImage;
+    }
+
+    public void setProfileImage(String profileImage) {
+        this.profileImage = profileImage;
     }
 
     public String getTitle() {

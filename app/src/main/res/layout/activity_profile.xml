@@ -165,12 +165,27 @@
           android:layout_margin="60dp"
           android:padding="30dp"/>
 
-      <ListView
+      <RelativeLayout
           android:layout_width="match_parent"
-          android:layout_height="300dp"
-          android:id="@+id/orderListView">
+          android:layout_height="match_parent">
 
-      </ListView>
+         <ListView
+             android:layout_width="match_parent"
+             android:layout_height="320dp"
+             android:id="@+id/orderListView">
+
+         </ListView>
+
+         <ListView
+             android:layout_marginTop="20dp"
+             android:layout_width="match_parent"
+             android:layout_height="300dp"
+             android:id="@+id/productsListView"
+             android:layout_below="@+id/orderListView">
+
+         </ListView>
+
+      </RelativeLayout>
 
    </LinearLayout>
 
