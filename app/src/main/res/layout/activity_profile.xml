@@ -19,12 +19,13 @@
          <ImageView
              android:id="@+id/imageView1"
              android:layout_width="fill_parent"
-             android:layout_height="250dp"
              android:layout_marginLeft="20dp"
              android:layout_marginRight="20dp"
+             android:layout_height="175dp"
+             android:layout_centerVertical="true"
              android:adjustViewBounds="true"
-             android:background="@drawable/no_profile_pic"
-             android:scaleType="centerCrop" />
+             android:scaleType="centerCrop"
+             android:background="@drawable/no_profile_pic" />
          <!--
          <ImageView
              android:id="@+id/imageView2"
@@ -48,15 +49,14 @@
              android:layout_width="wrap_content"
              android:layout_height="wrap_content"
              android:hint="Restaurants name"
-             android:background="@drawable/border"
-             android:textSize="35dp" />
+             android:textSize="25sp" />
 
          <View
              android:id="@+id/line1"
              android:layout_width="match_parent"
              android:layout_height="5dp"
              android:layout_below="@id/textview1"
-             android:layout_marginTop="62dp"
+             android:layout_marginTop="20dp"
              android:background="@color/orange" />
 
          <TextView
@@ -65,9 +65,8 @@
              android:layout_height="wrap_content"
              android:layout_below="@id/line1"
              android:layout_marginTop="80dp"
-             android:background="@drawable/border"
              android:hint="Restaurants Email"
-             android:textSize="35sp" />
+             android:textSize="25sp" />
 
          <View
              android:id="@+id/line2"
@@ -84,8 +83,7 @@
              android:layout_below="@id/line2"
              android:layout_marginTop="80dp"
              android:hint="Restaurants phone number"
-             android:background="@drawable/border"
-             android:textSize="35sp" />
+             android:textSize="25sp" />
 
          <View
              android:id="@+id/line3"
@@ -102,8 +100,7 @@
              android:layout_below="@id/line3"
              android:layout_marginTop="80dp"
              android:hint="Restaurants city of location"
-             android:background="@drawable/border"
-             android:textSize="35sp" />
+             android:textSize="25sp" />
 
          <View
              android:id="@+id/line4"
@@ -120,8 +117,7 @@
              android:layout_below="@id/line4"
              android:layout_marginTop="80dp"
              android:hint="Pickup location for food"
-             android:background="@drawable/border"
-             android:textSize="35sp" />
+             android:textSize="25sp" />
 
          <View
              android:id="@+id/line5"
@@ -138,8 +134,7 @@
              android:layout_below="@id/line5"
              android:layout_marginTop="80dp"
              android:hint="The cuisine of the restaurant"
-             android:background="@drawable/border"
-             android:textSize="35sp" />
+             android:textSize="25sp" />
 
          <View
              android:id="@+id/line6"
@@ -156,8 +151,7 @@
              android:layout_below="@id/line6"
              android:layout_marginTop="80dp"
              android:hint="About the restaurant"
-             android:background="@drawable/border"
-             android:textSize="35sp" />
+             android:textSize="25sp" />
 
       </RelativeLayout>
 
@@ -166,16 +160,15 @@
           android:layout_width="match_parent"
           android:layout_height="match_parent"
           android:text="Donate Food Here"
-          android:textSize="35sp"
-          android:textColor="@color/black"
+          android:textSize="25sp"
           android:backgroundTint="@color/orange"
           android:layout_margin="60dp"
           android:padding="30dp"/>
 
       <ListView
-          android:id="@+id/orderListView"
           android:layout_width="match_parent"
-          android:layout_height="412dp">
+          android:layout_height="300dp"
+          android:id="@+id/orderListView">
 
       </ListView>
 

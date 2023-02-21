@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ImageView
+        android:layout_width="55dp"
+        android:layout_height="80dp"
+        android:id="@+id/imageView"
+        android:src="@drawable/foodproduct"/>
+
+    <TextView
+        android:id="@+id/pName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_toEndOf="@+id/imageView"
+        android:textSize="20sp"
+        android:text="Name"/>
+
+    <TextView
+        android:id="@+id/amount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/pName"
+        android:layout_toEndOf="@+id/imageView"
+        android:textSize="20sp"
+        android:text="Portions"/>
+
+    <Button
+        android:id="@+id/remove"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/amount"
+        android:text="Remove Product"
+        android:textSize="11sp"
+        android:layout_marginLeft="70dp"
+        android:layout_marginRight="120dp"
+        android:padding="0dp"/>
+
+</RelativeLayout>
