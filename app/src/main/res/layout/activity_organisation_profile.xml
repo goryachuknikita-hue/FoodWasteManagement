@@ -4,28 +4,29 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/yellow"
     tools:context=".OrganisationProfileActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="200dp"
         android:orientation="vertical">
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="300dp"
+            android:layout_height="370dp"
             android:background="@color/yellow">
 
             <ImageView
                 android:id="@+id/imageView2"
-                android:layout_width="fill_parent"
+                android:layout_width="1030dp"
+                android:layout_height="400dp"
                 android:layout_marginLeft="20dp"
+                android:layout_marginTop="50dp"
                 android:layout_marginRight="20dp"
-                android:layout_height="175dp"
-                android:layout_centerVertical="true"
                 android:adjustViewBounds="true"
-                android:scaleType="centerCrop"
-                android:background="@drawable/no_profile_pic" />
+                android:background="@drawable/no_profile_pic"
+                android:scaleType="centerCrop" />
 
             <!--
             <ImageView
@@ -41,7 +42,7 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_margin="15dp"
+            android:layout_marginTop="150dp"
             android:background="#D3D3D3"
             android:padding="20dp">
 
@@ -50,14 +51,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:hint="Organisation name"
-                android:textSize="35sp" />
+                android:textStyle="bold"
+                android:textSize="40sp" />
 
             <View
                 android:id="@+id/line1"
                 android:layout_width="match_parent"
-                android:layout_height="5dp"
+                android:layout_height="15dp"
                 android:layout_below="@id/textview1"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="70dp"
                 android:background="@color/yellow" />
 
             <TextView
@@ -67,14 +69,15 @@
                 android:layout_below="@id/line1"
                 android:layout_marginTop="80dp"
                 android:hint="Organisations Email"
-                android:textSize="35sp" />
+                android:textStyle="bold"
+                android:textSize="40sp" />
 
             <View
                 android:id="@+id/line2"
                 android:layout_width="match_parent"
-                android:layout_height="5dp"
+                android:layout_height="15dp"
                 android:layout_below="@id/textview2"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="70dp"
                 android:background="@color/yellow" />
 
             <TextView
@@ -83,15 +86,16 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/line2"
                 android:layout_marginTop="80dp"
+                android:textStyle="bold"
                 android:hint="The organisations phone number"
-                android:textSize="35sp" />
+                android:textSize="40dp" />
 
             <View
                 android:id="@+id/line3"
                 android:layout_width="match_parent"
-                android:layout_height="5dp"
+                android:layout_height="15dp"
                 android:layout_below="@id/textview3"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="70dp"
                 android:background="@color/yellow" />
 
             <TextView
@@ -100,15 +104,16 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/line3"
                 android:layout_marginTop="80dp"
+                android:textStyle="bold"
                 android:hint="Organisations city of location"
-                android:textSize="35sp" />
+                android:textSize="40sp" />
 
             <View
                 android:id="@+id/line4"
                 android:layout_width="match_parent"
-                android:layout_height="5dp"
+                android:layout_height="15dp"
                 android:layout_below="@id/textview4"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="70dp"
                 android:background="@color/yellow" />
 
             <TextView
@@ -117,8 +122,17 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/line4"
                 android:layout_marginTop="80dp"
+                android:textStyle="bold"
                 android:hint="About the organisation"
-                android:textSize="35sp" />
+                android:textSize="40sp" />
+
+            <View
+                android:id="@+id/line5"
+                android:layout_width="match_parent"
+                android:layout_height="15dp"
+                android:layout_below="@id/textview5"
+                android:layout_marginTop="70dp"
+                android:background="@color/yellow" />
 
         </RelativeLayout>
 
@@ -126,12 +140,13 @@
             android:id="@+id/donateButton"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:text="Aquire donated food"
-            android:textSize="30sp"
-            android:textColor="@color/black"
-            android:backgroundTint="@color/yellow"
             android:layout_margin="60dp"
-            android:padding="35dp"/>
+            android:backgroundTint="#D3D3D3"
+            android:padding="45dp"
+            android:text="Aquire donated food"
+            android:textColor="@color/black"
+            android:textSize="40dp"
+            android:textStyle="bold" />
 
     </LinearLayout>
 

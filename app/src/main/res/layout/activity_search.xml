@@ -20,6 +20,7 @@
             android:layout_centerVertical="true"
             android:layout_marginTop="10dp"
             android:hint="Category Search"
+            android:textStyle="bold"
             android:background="@drawable/border4"
             android:padding="12dp"
             android:textSize="18sp" />
@@ -30,6 +31,7 @@
             android:layout_height="wrap_content"
             android:text="Search"
             android:textSize="16dp"
+            android:textStyle="bold"
             android:layout_toRightOf="@+id/searchBarInput"
             android:layout_marginTop="10dp"
             android:layout_marginLeft="20dp"/>
@@ -41,7 +43,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@+id/rel_layout"
-        android:layout_marginTop="55dp">
+        android:layout_marginTop="105dp">
 
     </androidx.recyclerview.widget.RecyclerView>
 
@@ -53,8 +55,10 @@
         android:layout_alignParentTop="true"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
+        android:textSize="25dp"
+        android:textStyle="bold"
         android:layout_marginStart="2dp"
-        android:layout_marginTop="58dp"
+        android:layout_marginTop="65dp"
         android:layout_marginEnd="105dp"
         android:layout_marginBottom="625dp"
         android:text="Categories(Vegetables, Fruit, Diary, Starch, Pulses, Seafood, Meat/Poultry, Vegetarian, Vegan" />
