@@ -116,7 +116,7 @@ public class NonProfitRegistrationActivity extends AppCompatActivity {
                     FirebaseUser firebaseUser = mFirebaseAuth.getCurrentUser();
 
                     //Save the data of the organisation into the the firebase database
-                    EnterOrganisationData writeData = new EnterOrganisationData(n, ponNum, c, desc);
+                    EnterOrganisationData writeData = new EnterOrganisationData(n, email, ponNum, c, desc);
 
                     // Enter the organisations data into the firebase database
                     DatabaseReference userReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Registered Organisations");

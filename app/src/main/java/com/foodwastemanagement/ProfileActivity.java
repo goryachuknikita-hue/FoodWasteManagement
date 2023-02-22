@@ -1,15 +1,21 @@
 package com.foodwastemanagement;
 
+import static androidx.constraintlayout.helper.widget.MotionEffect.TAG;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.app.ProgressDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.provider.MediaStore;
+import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.ListView;
@@ -18,6 +24,8 @@ import android.widget.Toast;
 
 import com.firebase.ui.database.FirebaseListAdapter;
 import com.firebase.ui.database.FirebaseListOptions;
+import com.firebase.ui.database.FirebaseRecyclerAdapter;
+import com.firebase.ui.database.FirebaseRecyclerOptions;
 import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
@@ -37,7 +45,6 @@ import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
 import com.squareup.picasso.Picasso;
 
-import java.util.List;
 import java.util.UUID;
 
 public class ProfileActivity extends AppCompatActivity {
@@ -46,20 +53,27 @@ public class ProfileActivity extends AppCompatActivity {
     String dataName, dataEmail, dataPhone, dataCity, dataCuisine, dataPickup, dataDescription, imageUrl;
     ImageView profileImage;
     private Uri prodUri;
-    private StorageReference refForProfileImage;
+    String url;
+    private StorageReference refForProfileImage, refForProductImage;
     FirebaseAuth auth, getAuth;
     private ListView listViewOrders, listViewProducts;
-    FirebaseListAdapter adapter;
-    Button donate;
+    FirebaseListAdapter adapter, adapter2;
+    Button donate, products;
     private final int REQ_CODE = 1000;
-    String prodId = "";
+    String prodId = "", idProd = "";
+    private RecyclerView recyclerView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
 
+        recyclerView = findViewById(R.id.productsRecycler);
+        recyclerView.setHasFixedSize(true);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
         refForProfileImage = FirebaseStorage.getInstance("gs://food-waste-management-a2f11.appspot.com/").getReference().child("Profile Images");
+        refForProductImage = FirebaseStorage.getInstance("gs://food-waste-management-a2f11.appspot.com/").getReference("Product Images");
 
         name = findViewById(R.id.textview1);
         email = findViewById(R.id.textview2);
@@ -72,7 +86,7 @@ public class ProfileActivity extends AppCompatActivity {
         profileImage = (ImageView) findViewById(R.id.imageView1);
 
         listViewOrders = (ListView) findViewById(R.id.orderListView);
-        listViewProducts = (ListView) findViewById(R.id.productsListView);
+        //listViewProducts = (ListView) findViewById(R.id.productsListView);
 
         profileImage.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -130,7 +144,7 @@ public class ProfileActivity extends AppCompatActivity {
                                         
                                        prodId = ds.child("prodId").getValue(String.class);
                                        //Log.d(TAG, "prodId: " + prodId);
-                                       fetchProducts(prodId);
+
                                        DatabaseReference ordersReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Orders");
                                        Query checkProdIdOrder = ordersReference.orderByChild("prodId").equalTo(prodId);
                                        checkProdIdOrder.addListenerForSingleValueEvent(new ValueEventListener() {
@@ -159,6 +173,17 @@ public class ProfileActivity extends AppCompatActivity {
                                                                prodname.setText("Product name: " + order.getProdName().toString());
                                                                orgname.setText("Ordered by: " + order.getOrgName().toString());
                                                                orgphone.setText("Phone Number: " + order.getOrgPhone().toString());
+
+                                                               v.setOnClickListener(new View.OnClickListener() {
+                                                                   @Override
+                                                                   public void onClick(View v)
+                                                                   {
+                                                                        Intent intent = new Intent(ProfileActivity.this, OrganisationProfileViewForRestActivity.class);
+                                                                        intent.putExtra("prodName", ((OrderDataIntoDatabase) model).getProdName());
+                                                                        startActivity(intent);
+
+                                                                   }
+                                                               });
 
                                                                orderDone.setOnClickListener(new View.OnClickListener() {
                                                                    @Override
@@ -211,6 +236,8 @@ public class ProfileActivity extends AppCompatActivity {
                     Toast.makeText(ProfileActivity.this, "Restaurant may no longer exist", Toast.LENGTH_LONG).show();
                 }
             });
+
+            DisplayUserProducts(userId, prodId);
         }
 
         donate.setOnClickListener(new View.OnClickListener() {
@@ -221,37 +248,73 @@ public class ProfileActivity extends AppCompatActivity {
         });
     }
 
-    private void fetchProducts(String prodId)
+    private void DisplayUserProducts(String userId, String prodId)
     {
-        DatabaseReference productsReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Products");
-        FirebaseListOptions<ProductDatabase> options = new FirebaseListOptions.Builder<ProductDatabase>()
-                .setLayout(R.layout.product_info_uploaded)
-                .setQuery(productsReference, ProductDatabase.class)
+        Button deleteProduct;
+
+        DatabaseReference productsRef = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference().child("Products");
+        FirebaseRecyclerOptions<ProductDatabase> options = new FirebaseRecyclerOptions.Builder<ProductDatabase>()
+                .setQuery(productsRef.orderByChild("uID").equalTo(userId), ProductDatabase.class)
                 .build();
-        adapter = new FirebaseListAdapter(options) {
-            @Override
-            protected void populateView(@NonNull View v, @NonNull Object model, int position)
-            {
-                TextView pName = v.findViewById(R.id.pName);
-                TextView amount = v.findViewById(R.id.amount);
-                Button remove = v.findViewById(R.id.remove);
 
-                ProductDatabase product = (ProductDatabase) model;
-                pName.setText("Product name: " + product.getTitle().toString());
-                amount.setText("The amount of portions: " + product.getAmount().toString());
-
-                remove.setOnClickListener(new View.OnClickListener() {
+        FirebaseRecyclerAdapter<ProductDatabase, ProductViewHolder> adapter =
+                new FirebaseRecyclerAdapter<ProductDatabase, ProductViewHolder>(options) {
                     @Override
-                    public void onClick(View v)
+                    protected void onBindViewHolder(@NonNull ProductViewHolder holder, int position, @NonNull ProductDatabase model)
                     {
-                        deleteOrderFromDatabase(prodId);
+
+                        holder.prodName.setText(model.getTitle());
+                        holder.portions.setText(model.getAmount());
+                        String pId = model.getProdId();
+                        Log.d(TAG, "Product Id: " + pId);
+
+                        holder.deleteProduct.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View v)
+                            {
+                                deleteProductFromDatabase(pId);
+                            }
+                        });
                     }
-                });
+
+                    @NonNull
+                    @Override
+                    public ProductViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType)
+                    {
+                        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.product_info_uploaded, parent, false);
+                        ProductViewHolder holder = new ProductViewHolder(view);
+                        return holder;
+                    }
+                };
+        recyclerView.setAdapter(adapter);
+        adapter.startListening();
+    }
+
+    private void deleteProductFromDatabase(String pId)
+    {
+        DatabaseReference refForDeleteProd = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Products");
+        refForDeleteProd.child(pId).addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if(snapshot.exists())
+                {
+                    url = snapshot.child("image").getValue().toString();
+                    StorageReference imageRef = refForProductImage.getStorage().getReferenceFromUrl(url);
+                    imageRef.delete().addOnSuccessListener(new OnSuccessListener<Void>() {
+                        @Override
+                        public void onSuccess(Void unused)
+                        {
+                            refForDeleteProd.child(pId).removeValue();
+                        }
+                    });
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
 
             }
-        };
-        listViewProducts.setAdapter(adapter);
-        adapter.startListening();
+        });
     }
 
     private void chooseImageGallery()
@@ -350,7 +413,7 @@ public class ProfileActivity extends AppCompatActivity {
             }
         });
 
-        DatabaseReference refForDeleteProd = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Products");
-        refForDeleteProd.child(prodId).removeValue();
+        //DatabaseReference refForDeleteProd = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Products");
+        //refForDeleteProd.child(prodId).removeValue();
     }
 }

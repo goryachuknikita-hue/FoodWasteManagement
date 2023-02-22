@@ -19,13 +19,13 @@
          <ImageView
              android:id="@+id/imageView1"
              android:layout_width="fill_parent"
-             android:layout_marginLeft="20dp"
-             android:layout_marginRight="20dp"
              android:layout_height="175dp"
              android:layout_centerVertical="true"
+             android:layout_marginLeft="20dp"
+             android:layout_marginRight="20dp"
              android:adjustViewBounds="true"
-             android:scaleType="centerCrop"
-             android:background="@drawable/no_profile_pic" />
+             android:background="@drawable/no_profile_pic"
+             android:scaleType="centerCrop" />
          <!--
          <ImageView
              android:id="@+id/imageView2"
@@ -176,14 +176,25 @@
 
          </ListView>
 
-         <ListView
+         <!--<ListView
              android:layout_marginTop="20dp"
              android:layout_width="match_parent"
              android:layout_height="300dp"
              android:id="@+id/productsListView"
              android:layout_below="@+id/orderListView">
 
-         </ListView>
+         </ListView> -->
+
+         <androidx.recyclerview.widget.RecyclerView
+             android:id="@+id/productsRecycler"
+             android:layout_width="match_parent"
+             android:layout_height="320dp"
+             android:layout_marginTop="10dp"
+             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+             android:layout_below="@+id/orderListView"
+             app:layout_constraintVertical_bias="0.0">
+
+         </androidx.recyclerview.widget.RecyclerView>
 
       </RelativeLayout>
 
