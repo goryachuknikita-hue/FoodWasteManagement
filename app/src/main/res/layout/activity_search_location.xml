@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:tools="http://schemas.android.com/tools"
+    android:background="#EEEEEE"
     tools:context=".SearchActivityLocation">
 
     <RelativeLayout
@@ -25,13 +26,13 @@
 
         <Button
             android:id="@+id/buttonSearch"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Search"
-            android:textSize="16dp"
+            android:layout_width="200dp"
+            android:layout_height="170dp"
+            android:backgroundTint="@color/black"
+            android:layout_marginLeft="20dp"
             android:layout_toRightOf="@+id/searchBarInput"
-            android:layout_marginTop="10dp"
-            android:layout_marginLeft="20dp"/>
+            android:text="Search"
+            android:textSize="16dp" />
 
     </RelativeLayout>
 

@@ -5,16 +5,16 @@
     android:layout_height="wrap_content"
     android:elevation="15dp"
     android:layout_marginTop="20dp"
+    android:background="#EEEEEE"
     android:layout_marginStart="15dp"
     android:layout_marginEnd="15dp"
-    android:backgroundTint="@color/light_gray"
     app:cardUseCompatPadding="true"
     app:cardCornerRadius="10dp">
 
     <RelativeLayout
         android:layout_width="wrap_content"
         android:layout_height="1500dp"
-        android:background="#D3D3D3">
+        android:background="#EEEEEE">
 
         <ImageView
             android:id="@+id/product_image"
