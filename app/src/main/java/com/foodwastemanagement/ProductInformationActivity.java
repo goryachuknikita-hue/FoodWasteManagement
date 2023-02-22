@@ -37,7 +37,7 @@ public class ProductInformationActivity extends AppCompatActivity {
     Button orderButton;
     String pid = "";
     String name = "", title = "", phone = "";
-    private FirebaseStorage mStorage;
+    private DatabaseReference productReference;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,7 +53,7 @@ public class ProductInformationActivity extends AppCompatActivity {
         prodTime = (TextView) findViewById(R.id.producttimeinfo);
         orderButton = (Button) findViewById(R.id.orderbutton);
 
-        DatabaseReference productReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference().child("Products");
+        productReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference().child("Products");
 
         productReference.child(pid).addValueEventListener(new ValueEventListener() {
             @Override
@@ -82,9 +82,9 @@ public class ProductInformationActivity extends AppCompatActivity {
 
         orderButton.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
+            public void onClick(View v)
+            {
                 addOrderToDatabase(pid, name);
-                //deleteProductData(pid, String.valueOf(prodImage));
             }
         });
     }
@@ -96,10 +96,13 @@ public class ProductInformationActivity extends AppCompatActivity {
         //Log.d(TAG, "prodName: " + name);
         FirebaseAuth mFirebaseAuth = FirebaseAuth.getInstance();
         FirebaseUser firebaseUser = mFirebaseAuth.getCurrentUser();
-        Log.d(TAG, "user: " + firebaseUser.getUid());
+        String userId = firebaseUser.getUid();
+        //Log.d(TAG, "user: " + firebaseUser.getUid());
+        String id = name + userId;
+        Log.d(TAG, "Unique Id" + id);
 
         DatabaseReference userReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Registered Organisations");
-        userReference.child(firebaseUser.getUid()).addValueEventListener(new ValueEventListener() {
+        userReference.child(id).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if(snapshot.exists())
@@ -114,10 +117,12 @@ public class ProductInformationActivity extends AppCompatActivity {
                             if(task.isSuccessful())
                             {
                                 Toast.makeText(ProductInformationActivity.this, "Order uploaded successfully", Toast.LENGTH_SHORT).show();
+                                productReference.child(pid).child("status").setValue("Ordered");
+
                             }
                             else
                             {
-                                Toast.makeText(ProductInformationActivity.this, "Could not upload data successfully", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(ProductInformationActivity.this, "Could not upload order successfully", Toast.LENGTH_SHORT).show();
                             }
                         }
                     });
@@ -131,15 +136,4 @@ public class ProductInformationActivity extends AppCompatActivity {
             }
         });
     }
-
-
-   /* private void deleteProductData(String pid, String prodImage)
-    {
-        mStorage = FirebaseStorage.getInstance("gs://food-waste-management-a2f11.appspot.com/");
-        DatabaseReference productsChildRef;
-        productsChildRef = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference().child("Products");
-        productsChildRef.child(pid).removeValue();
-        StorageReference imageRef = mStorage.getReferenceFromUrl(prodImage);
-        imageRef.delete();
-    }*/
 }

@@ -2,18 +2,27 @@ package com.foodwastemanagement;
 
 public class EnterOrganisationData
 {
-    public String title, phone, location, description;
+    public String title, email, phone, location, description;
     public String profileImage;
 
     // You need this empty constructor to be able to get data from the realtime database
     public EnterOrganisationData(){};
 
-    public EnterOrganisationData(String n, String ponNum, String c, String desc)
+    public EnterOrganisationData(String n, String email, String ponNum, String c, String desc)
     {
         this.title = n;
+        this.email = email;
         this.phone = ponNum;
         this.location = c;
         this.description = desc;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getProfileImage() {

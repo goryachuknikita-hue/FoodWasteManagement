@@ -188,6 +188,7 @@ public class AddProduct extends AppCompatActivity {
                         }
                         else
                         {
+                            Intent i = new Intent(AddProduct.this, ProfileActivity.class);
                             Toast.makeText(AddProduct.this, "Product added successfully", Toast.LENGTH_SHORT).show();
                         }
 

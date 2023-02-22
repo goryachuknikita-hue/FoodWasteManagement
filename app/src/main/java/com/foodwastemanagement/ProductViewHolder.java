@@ -3,6 +3,7 @@ package com.foodwastemanagement;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -15,9 +16,10 @@ import com.squareup.picasso.Picasso;
 
 public class ProductViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener
 {
-    public TextView name, city, restName;
+    public TextView name, city, restName, prodName, portions, status;
     public ImageView imageView;
     public ProductClickListener listener;
+    public Button deleteProduct;
 
     public ProductViewHolder(@NonNull View itemView) {
         super(itemView);
@@ -26,6 +28,11 @@ public class ProductViewHolder extends RecyclerView.ViewHolder implements View.O
         name = (TextView) itemView.findViewById(R.id.product_name);
         city = (TextView) itemView.findViewById(R.id.product_city);
         restName = (TextView) itemView.findViewById(R.id.rest_name);
+        status = (TextView) itemView.findViewById(R.id.status);
+
+        prodName = (TextView) itemView.findViewById(R.id.pName);
+        portions = (TextView) itemView.findViewById(R.id.amount);
+        deleteProduct = (Button) itemView.findViewById(R.id.remove);
     }
 
     public void setItemClickListener(ProductClickListener listener)

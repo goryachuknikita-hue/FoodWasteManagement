@@ -70,8 +70,7 @@ public class  ProductPageActivity extends AppCompatActivity {
                         holder.name.setText(model.getTitle());
                         holder.city.setText("Location: " + model.getPickUp());
                         holder.restName.setText("From: " + model.getRestaurantName());
-
-
+                        holder.status.setText("Status: " + model.getStatus());
 
                         holder.itemView.setOnClickListener(new View.OnClickListener() {
                             @Override
