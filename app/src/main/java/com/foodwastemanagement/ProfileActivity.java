@@ -87,6 +87,7 @@ public class ProfileActivity extends AppCompatActivity {
 
         listViewOrders = (ListView) findViewById(R.id.orderListView);
 
+
         profileImage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v)
