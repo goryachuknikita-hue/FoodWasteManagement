@@ -14,13 +14,13 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="540dp"
+            android:layout_height="240dp"
             android:background="#F5E9CF">
 
             <ImageView
                 android:id="@+id/imageView1"
-                android:layout_width="800dp"
-                android:layout_height="250dp"
+                android:layout_width="700dp"
+                android:layout_height="210dp"
                 android:layout_centerVertical="true"
                 android:layout_marginLeft="20dp"
                 android:layout_marginRight="20dp"

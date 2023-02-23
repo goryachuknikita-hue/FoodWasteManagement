@@ -139,9 +139,10 @@
 
         <Button
             android:id="@+id/donateButton"
-            android:layout_width="match_parent"
+            android:layout_width="300dp"
             android:layout_height="60dp"
             android:backgroundTint="@color/black"
+            android:layout_marginLeft="30dp"
             android:padding="5dp"
             android:text="Aquire donated food"
             android:textColor="@color/white"

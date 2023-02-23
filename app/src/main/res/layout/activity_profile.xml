@@ -14,12 +14,12 @@
 
       <RelativeLayout
           android:layout_width="match_parent"
-          android:layout_height="270dp"
+          android:layout_height="100dp"
           android:background="#F5E9CF">
 
          <ImageView
              android:id="@+id/imageView1"
-             android:layout_width="fill_parent"
+             android:layout_width="250dp"
              android:layout_height="255dp"
              android:layout_centerVertical="true"
              android:layout_marginLeft="40dp"
@@ -40,8 +40,8 @@
       </RelativeLayout>
 
       <RelativeLayout
-          android:layout_width="match_parent"
-          android:layout_height="match_parent"
+          android:layout_width="323dp"
+          android:layout_height="300dp"
           android:layout_margin="10dp"
           android:background="#F5E9CF"
           android:padding="40dp">
@@ -51,15 +51,15 @@
              android:layout_width="wrap_content"
              android:layout_height="wrap_content"
              android:hint="Restaurants name"
-             android:textStyle="bold"
-             android:textSize="25dp" />
+             android:textSize="20dp"
+             android:textStyle="bold" />
 
          <View
              android:id="@+id/line1"
              android:layout_width="800dp"
-             android:layout_height="10dp"
+             android:layout_height="5dp"
              android:layout_below="@id/textview1"
-             android:layout_marginTop="40dp"
+             android:layout_marginTop="20dp"
              android:background="@color/black" />
 
          <TextView
@@ -68,16 +68,16 @@
              android:layout_height="wrap_content"
              android:layout_below="@id/line1"
              android:layout_marginTop="10dp"
-             android:textStyle="bold"
              android:hint="Restaurants Email"
-             android:textSize="25dp" />
+             android:textSize="20dp"
+             android:textStyle="bold" />
 
          <View
              android:id="@+id/line2"
              android:layout_width="match_parent"
-             android:layout_height="10dp"
+             android:layout_height="5dp"
              android:layout_below="@id/textview2"
-             android:layout_marginTop="40dp"
+             android:layout_marginTop="20dp"
              android:background="@color/black" />
 
          <TextView
@@ -86,16 +86,16 @@
              android:layout_height="wrap_content"
              android:layout_below="@id/line2"
              android:layout_marginTop="10dp"
-             android:textStyle="bold"
              android:hint="Restaurants phone number"
-             android:textSize="25dp" />
+             android:textSize="20dp"
+             android:textStyle="bold" />
 
          <View
              android:id="@+id/line3"
              android:layout_width="1700dp"
-             android:layout_height="10dp"
+             android:layout_height="5dp"
              android:layout_below="@id/textview3"
-             android:layout_marginTop="40dp"
+             android:layout_marginTop="10dp"
              android:background="@color/black" />
 
          <TextView
@@ -104,16 +104,16 @@
              android:layout_height="wrap_content"
              android:layout_below="@id/line3"
              android:layout_marginTop="10dp"
-             android:textStyle="bold"
              android:hint="Restaurants city of location"
-             android:textSize="25dp" />
+             android:textSize="20dp"
+             android:textStyle="bold" />
 
          <View
              android:id="@+id/line4"
              android:layout_width="match_parent"
-             android:layout_height="10dp"
+             android:layout_height="5dp"
              android:layout_below="@id/textview4"
-             android:layout_marginTop="40dp"
+             android:layout_marginTop="20dp"
              android:background="@color/black" />
 
          <TextView
@@ -122,16 +122,16 @@
              android:layout_height="wrap_content"
              android:layout_below="@id/line4"
              android:layout_marginTop="10dp"
-             android:textStyle="bold"
              android:hint="Pickup location for food"
-             android:textSize="25dp" />
+             android:textSize="25dp"
+             android:textStyle="bold" />
 
          <View
              android:id="@+id/line5"
              android:layout_width="600dp"
-             android:layout_height="10dp"
+             android:layout_height="5dp"
              android:layout_below="@id/textview5"
-             android:layout_marginTop="40dp"
+             android:layout_marginTop="20dp"
              android:background="@color/black" />
 
          <TextView
@@ -140,16 +140,16 @@
              android:layout_height="wrap_content"
              android:layout_below="@id/line5"
              android:layout_marginTop="10dp"
-             android:textStyle="bold"
              android:hint="The cuisine of the restaurant"
-             android:textSize="25dp" />
+             android:textSize="25dp"
+             android:textStyle="bold" />
 
          <View
              android:id="@+id/line6"
              android:layout_width="match_parent"
-             android:layout_height="10dp"
+             android:layout_height="5dp"
              android:layout_below="@id/textview6"
-             android:layout_marginTop="40dp"
+             android:layout_marginTop="20dp"
              android:background="@color/black" />
 
          <TextView
@@ -158,17 +158,17 @@
              android:layout_height="wrap_content"
              android:layout_below="@id/line6"
              android:layout_marginTop="10dp"
-             android:textStyle="bold"
              android:hint="About the restaurant"
-             android:textSize="25dp" />
+             android:textSize="25dp"
+             android:textStyle="bold" />
 
-          <View
-              android:id="@+id/line7"
-              android:layout_width="match_parent"
-              android:layout_height="10dp"
-              android:layout_below="@id/textview7"
-              android:layout_marginTop="40dp"
-              android:background="@color/black" />
+         <View
+             android:id="@+id/line7"
+             android:layout_width="match_parent"
+             android:layout_height="5dp"
+             android:layout_below="@id/textview7"
+             android:layout_marginTop="20dp"
+             android:background="@color/black" />
 
       </RelativeLayout>
 
@@ -190,27 +190,19 @@
 
          <ListView
              android:layout_width="match_parent"
-             android:layout_height="40dp"
+             android:layout_height="200dp"
              android:id="@+id/orderListView">
 
          </ListView>
 
-         <!--<ListView
-             android:layout_marginTop"40dp"
-             android:layout_width="match_parent"
-             android:layout_height="300dp"
-             android:id="@+id/productsListView"
-             android:layout_below="@+id/orderListView">
-
-         </ListView> -->
 
          <androidx.recyclerview.widget.RecyclerView
              android:id="@+id/productsRecycler"
-             android:layout_width="match_parent"
-             android:layout_height="40dp"
+             android:layout_width="359dp"
+             android:layout_height="260dp"
+             android:layout_below="@+id/orderListView"
              android:layout_marginTop="10dp"
              app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-             android:layout_below="@+id/orderListView"
              app:layout_constraintVertical_bias="0.0">
 
          </androidx.recyclerview.widget.RecyclerView>

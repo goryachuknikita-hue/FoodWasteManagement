@@ -16,7 +16,7 @@
         <EditText
             android:id="@+id/searchBarInput"
             android:layout_width="180dp"
-            android:layout_height="40dp"
+            android:layout_height="50dp"
             android:layout_centerVertical="true"
             android:layout_marginTop="10dp"
             android:hint="Search by restaurant/product location"
@@ -27,7 +27,7 @@
         <Button
             android:id="@+id/buttonSearch"
             android:layout_width="140dp"
-            android:layout_height="45dp"
+            android:layout_height="50dp"
             android:layout_marginTop="7dp"
             android:backgroundTint="@color/black"
             android:layout_marginLeft="10dp"
@@ -40,9 +40,9 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerSearch"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="700dp"
         android:layout_below="@+id/rel_layout"
-        android:layout_marginTop="75dp">
+        android:layout_marginTop="80dp">
 
     </androidx.recyclerview.widget.RecyclerView>
 

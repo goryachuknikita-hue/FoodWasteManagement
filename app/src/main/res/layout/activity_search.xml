@@ -2,7 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="200dp"
     xmlns:tools="http://schemas.android.com/tools"
     android:background="#EEEEEE"
     tools:context=".SearchActivity">
@@ -16,7 +16,7 @@
         <EditText
             android:id="@+id/searchBarInput"
             android:layout_width="200dp"
-            android:layout_height="50dp"
+            android:layout_height="150dp"
             android:layout_centerVertical="true"
             android:layout_marginTop="10dp"
             android:hint="Category Search"
@@ -42,23 +42,21 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerSearch"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="580dp"
         android:layout_below="@+id/rel_layout"
-        android:layout_marginTop="105dp">
+        android:layout_marginTop="145dp">
 
     </androidx.recyclerview.widget.RecyclerView>
 
     <TextView
         android:id="@+id/textView13"
-        android:layout_width="300dp"
-        android:layout_height="wrap_content"
-        android:layout_alignParentStart="true"
+        android:layout_width="400dp"
+        android:layout_height="300dp"
         android:layout_alignParentTop="true"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
+        android:layout_marginLeft="5dp"
         android:layout_marginTop="65dp"
-        android:layout_marginEnd="-2dp"
-        android:layout_marginBottom="0dp"
         android:text="Categories(Vegetables, Fruit, Diary, Starch, Pulses, Seafood, Meat/Poultry, Vegetarian, Vegan"
         android:textSize="20dp"
         android:textStyle="bold" />

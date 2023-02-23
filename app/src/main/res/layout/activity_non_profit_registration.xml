@@ -16,10 +16,10 @@
 
         <ImageView
             android:id="@+id/profile"
-            android:layout_width="250dp"
-            android:layout_height="200dp"
-            android:layout_marginTop="170dp"
-            android:layout_marginLeft="400dp"
+            android:layout_width="150dp"
+            android:layout_height="100dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginLeft="75dp"
             android:background="@drawable/profile"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -30,7 +30,7 @@
             android:layout_width="match_parent"
             android:layout_height="80dp"
             android:layout_marginLeft="10dp"
-            android:layout_marginTop="95dp"
+            android:layout_marginTop="140dp"
             android:background="@drawable/border4"
             android:padding="15dp"
             android:text="Please Enter Your Account Details Here"
