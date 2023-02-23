@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="productsListView" type="id" />
+    <item name="status" type="id" />
+    <item name="productsRecycler" type="id" />
+</resources>
