@@ -10,11 +10,11 @@
 
     <TextView
         android:id="@+id/textView12"
-        android:layout_width="510dp"
-        android:layout_height="160dp"
+        android:layout_width="300dp"
+        android:layout_height="60dp"
         android:textStyle="bold"
         android:text="Search by category, location or food"
-        android:textSize="55sp"
+        android:textSize="25sp"
         android:gravity="center"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -24,12 +24,12 @@
 
     <Button
         android:id="@+id/searchButton"
-        android:layout_width="280dp"
-        android:layout_height="120dp"
+        android:layout_width="120dp"
+        android:layout_height="60dp"
         android:text="Categories"
         android:textStyle="bold"
         android:backgroundTint="@color/black"
-        android:textSize="35sp"
+        android:textSize="12sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.061"
@@ -39,12 +39,12 @@
 
     <Button
         android:id="@+id/searchButtonName"
-        android:layout_width="280dp"
-        android:layout_height="120dp"
+        android:layout_width="120dp"
+        android:layout_height="60dp"
         android:text="Food Name"
         android:textStyle="bold"
         android:backgroundTint="@color/black"
-        android:textSize="35sp"
+        android:textSize="15sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.939"
@@ -54,11 +54,11 @@
 
     <Button
         android:id="@+id/searchButtonLoc"
-        android:layout_width="280dp"
-        android:layout_height="120dp"
+        android:layout_width="120dp"
+        android:layout_height="60dp"
         android:textStyle="bold"
         android:text="Location"
-        android:textSize="35sp"
+        android:textSize="15sp"
         android:backgroundTint="@color/black"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

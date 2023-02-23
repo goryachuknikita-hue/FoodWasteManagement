@@ -9,29 +9,29 @@
 
     <Button
         android:id="@+id/button2"
-        android:layout_width="320dp"
-        android:layout_height="120dp"
-        android:text="Log In"
-        android:textSize="40dp"
-        android:textStyle="bold"
+        android:layout_width="300dp"
+        android:layout_height="80dp"
         android:backgroundTint="@color/black"
+        android:text="Log In"
+        android:textSize="25dp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.478"
+        app:layout_constraintHorizontal_bias="0.494"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.636" />
+        app:layout_constraintVertical_bias="0.796" />
 
     <EditText
         android:id="@+id/editTextTextPersonName2"
-        android:layout_width="870dp"
-        android:layout_height="150dp"
-        android:layout_marginTop="396dp"
+        android:layout_width="385dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="150dp"
         android:ems="10"
         android:inputType="textPersonName"
         android:padding="15dp"
         android:text="Are you business or non-profit?"
-        android:textSize="55dp"
+        android:textSize="25dp"
         android:textStyle="bold"
         android:background="@drawable/border3"
         app:layout_constraintBottom_toTopOf="@+id/button"
@@ -43,31 +43,31 @@
 
     <Button
         android:id="@+id/button3"
-        android:layout_width="480dp"
-        android:layout_height="120dp"
-        android:text="Non-Profit"
-        android:textStyle="bold"
+        android:layout_width="300dp"
+        android:layout_height="80dp"
         android:backgroundTint="@color/black"
-        android:textSize="40dp"
+        android:text="Non-Profit"
+        android:textSize="25dp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.47"
+        app:layout_constraintHorizontal_bias="0.495"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/button"
-        app:layout_constraintVertical_bias="0.03" />
+        app:layout_constraintVertical_bias="0.06" />
 
     <Button
         android:id="@+id/button"
-        android:layout_width="480dp"
-        android:layout_height="120dp"
+        android:layout_width="300dp"
+        android:layout_height="80dp"
         android:text="Business"
         android:textStyle="bold"
-        android:textSize="40dp"
+        android:textSize="25dp"
         android:backgroundTint="@color/black"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.47"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.453" />
+        app:layout_constraintVertical_bias="0.483" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -19,10 +19,8 @@
 
             <ImageView
                 android:id="@+id/imageView2"
-                android:layout_width="1800dp"
-                android:layout_marginLeft="20dp"
-                android:layout_marginRight="20dp"
-                android:layout_height="455dp"
+                android:layout_width="800dp"
+                android:layout_height="300dp"
                 android:layout_centerVertical="true"
                 android:adjustViewBounds="true"
                 android:scaleType="centerCrop"
@@ -42,7 +40,7 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_margin="15dp"
+            android:layout_margin="10dp"
             android:layout_marginTop="80dp"
             android:background="#BAD7E9"
             android:padding="20dp">
@@ -53,13 +51,13 @@
                 android:layout_height="wrap_content"
                 android:hint="Organisation name"
                 android:textStyle="bold"
-                android:layout_marginTop="10dp"
-                android:textSize="55sp" />
+                android:layout_marginTop="5dp"
+                android:textSize="25dp" />
 
             <View
                 android:id="@+id/line1"
                 android:layout_width="match_parent"
-                android:layout_height="15dp"
+                android:layout_height="10dp"
                 android:layout_below="@id/textview1"
                 android:layout_marginTop="80dp"
                 android:background="@color/black" />
@@ -72,12 +70,12 @@
                 android:textStyle="bold"
                 android:hint="Organisations Email"
                 android:layout_marginTop="10dp"
-                android:textSize="55sp" />
+                android:textSize="25dp" />
 
             <View
                 android:id="@+id/line2"
                 android:layout_width="match_parent"
-                android:layout_height="15dp"
+                android:layout_height="10dp"
                 android:layout_below="@id/textview2"
                 android:layout_marginTop="80dp"
                 android:background="@color/black" />
@@ -89,13 +87,13 @@
                 android:layout_below="@id/line2"
                 android:layout_marginTop="10dp"
                 android:hint="The organisations phone number"
-                android:textSize="55sp"
+                android:textSize="25dp"
                 android:textStyle="bold" />
 
             <View
                 android:id="@+id/line3"
                 android:layout_width="match_parent"
-                android:layout_height="15dp"
+                android:layout_height="10dp"
                 android:layout_below="@id/textview3"
                 android:layout_marginTop="80dp"
                 android:background="@color/black" />
@@ -107,13 +105,13 @@
                 android:layout_below="@id/line3"
                 android:layout_marginTop="17dp"
                 android:hint="Organisations city of location"
-                android:textSize="55sp"
+                android:textSize="25dp"
                 android:textStyle="bold" />
 
             <View
                 android:id="@+id/line4"
                 android:layout_width="match_parent"
-                android:layout_height="15dp"
+                android:layout_height="10dp"
                 android:layout_below="@id/textview4"
                 android:textStyle="bold"
                 android:layout_marginTop="80dp"
@@ -126,13 +124,13 @@
                 android:layout_below="@id/line4"
                 android:layout_marginTop="10dp"
                 android:hint="About the organisation"
-                android:textSize="55sp"
+                android:textSize="25dp"
                 android:textStyle="bold" />
 
             <View
                 android:id="@+id/line5"
                 android:layout_width="match_parent"
-                android:layout_height="15dp"
+                android:layout_height="10dp"
                 android:layout_below="@id/textview5"
                 android:textStyle="bold"
                 android:layout_marginTop="80dp"

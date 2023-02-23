@@ -14,7 +14,7 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="370dp"
+            android:layout_height="220dp"
             android:background="#BAD7E9">
 
             <ImageView
@@ -22,7 +22,7 @@
                 android:layout_width="1030dp"
                 android:layout_height="460dp"
                 android:layout_marginLeft="20dp"
-                android:layout_marginTop="50dp"
+                android:layout_marginTop="30dp"
                 android:layout_marginRight="20dp"
                 android:adjustViewBounds="true"
                 android:background="@drawable/no_profile_pic"
@@ -42,7 +42,7 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginTop="150dp"
+            android:layout_marginTop="120dp"
             android:background="#BAD7E9"
             android:padding="20dp">
 
@@ -52,12 +52,12 @@
                 android:layout_height="wrap_content"
                 android:hint="Organisation name"
                 android:textStyle="bold"
-                android:textSize="50sp" />
+                android:textSize="25dp" />
 
             <View
                 android:id="@+id/line1"
                 android:layout_width="match_parent"
-                android:layout_height="15dp"
+                android:layout_height="10dp"
                 android:layout_below="@id/textview1"
                 android:layout_marginTop="70dp"
                 android:background="@color/black" />
@@ -70,12 +70,12 @@
                 android:layout_marginTop="10dp"
                 android:hint="Organisations Email"
                 android:textStyle="bold"
-                android:textSize="50sp" />
+                android:textSize="25dp" />
 
             <View
                 android:id="@+id/line2"
                 android:layout_width="match_parent"
-                android:layout_height="15dp"
+                android:layout_height="10dp"
                 android:layout_below="@id/textview2"
                 android:layout_marginTop="70dp"
                 android:background="@color/black" />
@@ -88,12 +88,12 @@
                 android:layout_marginTop="10dp"
                 android:textStyle="bold"
                 android:hint="The organisations phone number"
-                android:textSize="50dp" />
+                android:textSize="25dp" />
 
             <View
                 android:id="@+id/line3"
                 android:layout_width="match_parent"
-                android:layout_height="15dp"
+                android:layout_height="10dp"
                 android:layout_below="@id/textview3"
                 android:layout_marginTop="70dp"
                 android:background="@color/black" />
@@ -106,12 +106,12 @@
                 android:layout_marginTop="10dp"
                 android:textStyle="bold"
                 android:hint="Organisations city of location"
-                android:textSize="50sp" />
+                android:textSize="25dp" />
 
             <View
                 android:id="@+id/line4"
                 android:layout_width="match_parent"
-                android:layout_height="15dp"
+                android:layout_height="10dp"
                 android:layout_below="@id/textview4"
                 android:layout_marginTop="70dp"
                 android:background="@color/black" />
@@ -124,12 +124,12 @@
                 android:layout_marginTop="10dp"
                 android:textStyle="bold"
                 android:hint="About the organisation"
-                android:textSize="50sp" />
+                android:textSize="25dp" />
 
             <View
                 android:id="@+id/line5"
                 android:layout_width="match_parent"
-                android:layout_height="15dp"
+                android:layout_height="10dp"
                 android:layout_below="@id/textview5"
                 android:layout_marginTop="70dp"
                 android:background="@color/black" />
@@ -139,13 +139,12 @@
         <Button
             android:id="@+id/donateButton"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_margin="60dp"
+            android:layout_height="60dp"
             android:backgroundTint="@color/black"
-            android:padding="45dp"
+            android:padding="5dp"
             android:text="Aquire donated food"
             android:textColor="@color/white"
-            android:textSize="45dp"
+            android:textSize="25dp"
             android:textStyle="bold" />
 
     </LinearLayout>
