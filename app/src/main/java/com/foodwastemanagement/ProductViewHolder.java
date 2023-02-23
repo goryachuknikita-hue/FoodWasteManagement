@@ -33,6 +33,8 @@ public class ProductViewHolder extends RecyclerView.ViewHolder implements View.O
         prodName = (TextView) itemView.findViewById(R.id.pName);
         portions = (TextView) itemView.findViewById(R.id.amount);
         deleteProduct = (Button) itemView.findViewById(R.id.remove);
+
+
     }
 
     public void setItemClickListener(ProductClickListener listener)

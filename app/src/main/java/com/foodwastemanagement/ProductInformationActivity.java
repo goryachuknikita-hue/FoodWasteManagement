@@ -5,7 +5,6 @@ import static androidx.constraintlayout.helper.widget.MotionEffect.TAG;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import android.media.Image;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -15,6 +14,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -23,21 +23,24 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
-import com.google.firebase.ktx.Firebase;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.squareup.picasso.Picasso;
 
-import org.w3c.dom.Text;
-
 public class ProductInformationActivity extends AppCompatActivity {
 
     ImageView prodImage;
-    TextView prodName, prodDesc, prodPortions,prodPickUp, prodTime;
+    TextView prodName;
+    TextView prodDesc;
+    TextView prodPortions;
+    TextView prodPickUp;
+    TextView prodTime;
+    String idUser;
     Button orderButton;
     String pid = "";
-    String name = "", title = "", phone = "";
+    String name = "", title = "", phone = "", url;
     private DatabaseReference productReference;
+    private StorageReference referenceProdImage;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,6 +57,7 @@ public class ProductInformationActivity extends AppCompatActivity {
         orderButton = (Button) findViewById(R.id.orderbutton);
 
         productReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference().child("Products");
+        referenceProdImage = FirebaseStorage.getInstance("gs://food-waste-management-a2f11.appspot.com/").getReference("Product Images");
 
         productReference.child(pid).addValueEventListener(new ValueEventListener() {
             @Override
@@ -69,6 +73,8 @@ public class ProductInformationActivity extends AppCompatActivity {
                     prodPortions.setText(productData.getAmount());
                     prodPickUp.setText(productData.getPickUp());
                     prodTime.setText(productData.getTimeAvailable());
+                    idUser = productData.getuID();
+
 
                     name = productData.getTitle();
                 }
@@ -84,12 +90,12 @@ public class ProductInformationActivity extends AppCompatActivity {
             @Override
             public void onClick(View v)
             {
-                addOrderToDatabase(pid, name);
+                addOrderToDatabase(pid, name, idUser);
             }
         });
     }
 
-    private void addOrderToDatabase(String pid, String name)
+    private void addOrderToDatabase(String pid, String name, String idUser)
     {
         DatabaseReference ordersReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Orders");
         //Log.d(TAG, "productId: " + pid);
@@ -98,11 +104,11 @@ public class ProductInformationActivity extends AppCompatActivity {
         FirebaseUser firebaseUser = mFirebaseAuth.getCurrentUser();
         String userId = firebaseUser.getUid();
         //Log.d(TAG, "user: " + firebaseUser.getUid());
-        String id = name + userId;
+        String id = name + firebaseUser.getUid();
         Log.d(TAG, "Unique Id" + id);
 
         DatabaseReference userReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Registered Organisations");
-        userReference.child(id).addValueEventListener(new ValueEventListener() {
+        userReference.child(userId).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if(snapshot.exists())
@@ -110,14 +116,15 @@ public class ProductInformationActivity extends AppCompatActivity {
                     EnterOrganisationData organisationData = snapshot.getValue(EnterOrganisationData.class);
                     title = organisationData.getTitle();
                     phone = organisationData.getPhone();
-                    OrderDataIntoDatabase writeData = new OrderDataIntoDatabase(pid, name, title, phone);
-                    ordersReference.child(firebaseUser.getUid()).setValue(writeData).addOnCompleteListener(new OnCompleteListener<Void>() {
+                    OrderDataIntoDatabase writeData = new OrderDataIntoDatabase(pid, userId, idUser, name, title, phone);
+                    ordersReference.child(id).setValue(writeData).addOnCompleteListener(new OnCompleteListener<Void>() {
                         @Override
                         public void onComplete(@NonNull Task<Void> task) {
                             if(task.isSuccessful())
                             {
                                 Toast.makeText(ProductInformationActivity.this, "Order uploaded successfully", Toast.LENGTH_SHORT).show();
                                 productReference.child(pid).child("status").setValue("Ordered");
+                                removeFoodFromSystem(pid);
 
                             }
                             else
@@ -135,5 +142,30 @@ public class ProductInformationActivity extends AppCompatActivity {
 
             }
         });
+    }
+
+    private void removeFoodFromSystem(String pid)
+    {
+        productReference.child(pid).addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot)
+            {
+                url = snapshot.child("image").getValue().toString();
+                StorageReference imageRef = referenceProdImage.getStorage().getReferenceFromUrl(url);
+                imageRef.delete().addOnSuccessListener(new OnSuccessListener<Void>() {
+                    @Override
+                    public void onSuccess(Void unused)
+                    {
+                           productReference.child(pid).removeValue();
+                    }
+                });
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+
+            }
+        });
+
     }
 }

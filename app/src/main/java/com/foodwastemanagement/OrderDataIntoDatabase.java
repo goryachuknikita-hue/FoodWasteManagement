@@ -2,15 +2,25 @@ package com.foodwastemanagement;
 
 public class OrderDataIntoDatabase
 {
-    public String prodId, prodName, orgName, orgPhone;
+    public String prodId, orgUserId, restUserId, prodName, orgName, orgPhone;
 
     public OrderDataIntoDatabase(){};
 
-    public OrderDataIntoDatabase(String prodId, String prodName, String orgName, String orgPhone) {
+    public OrderDataIntoDatabase(String prodId, String userId, String idUser, String prodName, String orgName, String orgPhone) {
         this.prodId = prodId;
         this.prodName = prodName;
         this.orgName = orgName;
         this.orgPhone = orgPhone;
+        this.orgUserId = userId;
+        this.restUserId = idUser;
+    }
+
+    public String getOrgUserId() {
+        return orgUserId;
+    }
+
+    public void setOrgUserId(String orgUserId) {
+        this.orgUserId = orgUserId;
     }
 
     public String getProdId() {
