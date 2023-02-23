@@ -255,7 +255,7 @@
     <TextView
         android:id="@+id/textView11"
         android:layout_width="331dp"
-        android:layout_height="65dp"
+        android:layout_height="64dp"
         android:background="@drawable/border4"
         android:text="Select a category of food to donate"
         android:textAlignment="center"
