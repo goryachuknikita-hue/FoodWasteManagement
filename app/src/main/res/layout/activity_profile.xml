@@ -188,13 +188,13 @@
           android:layout_width="match_parent"
           android:layout_height="match_parent">
 
+
          <ListView
+             android:id="@+id/orderListView"
              android:layout_width="match_parent"
-             android:layout_height="200dp"
-             android:id="@+id/orderListView">
+             android:layout_height="200dp">
 
          </ListView>
-
 
          <androidx.recyclerview.widget.RecyclerView
              android:id="@+id/productsRecycler"
