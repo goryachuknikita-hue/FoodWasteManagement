@@ -173,9 +173,9 @@ public class ProfileActivity extends AppCompatActivity {
                 Button orderDone = v.findViewById(R.id.orderDone);
 
                 OrderDataIntoDatabase order = (OrderDataIntoDatabase) model;
-                prodname.setText("Product name: " + order.getProdName().toString());
+                prodname.setText("Name: " + order.getProdName().toString());
                 orgname.setText("Ordered by: " + order.getOrgName().toString());
-                orgphone.setText("Phone Number: " + order.getOrgPhone().toString());
+                orgphone.setText("Phone: " + order.getOrgPhone().toString());
                 prodId = order.getProdId().toString();
 
                 v.setOnClickListener(new View.OnClickListener() {

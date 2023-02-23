@@ -15,7 +15,7 @@
 
         <EditText
             android:id="@+id/searchBarInput"
-            android:layout_width="180dp"
+            android:layout_width="230dp"
             android:layout_height="50dp"
             android:layout_centerVertical="true"
             android:layout_marginTop="10dp"
@@ -28,12 +28,15 @@
             android:id="@+id/buttonSearch"
             android:layout_width="140dp"
             android:layout_height="50dp"
-            android:layout_marginTop="7dp"
-            android:backgroundTint="@color/black"
-            android:layout_marginLeft="10dp"
+            android:layout_marginStart="5dp"
+            android:layout_marginLeft="40dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginEnd="5dp"
+            android:layout_marginBottom="5dp"
             android:layout_toRightOf="@+id/searchBarInput"
+            android:backgroundTint="@color/black"
             android:text="Search"
-            android:textSize="20dp" />
+            android:textSize="17dp" />
 
     </RelativeLayout>
 
@@ -42,7 +45,7 @@
         android:layout_width="match_parent"
         android:layout_height="700dp"
         android:layout_below="@+id/rel_layout"
-        android:layout_marginTop="80dp">
+        android:layout_marginTop="10dp">
 
     </androidx.recyclerview.widget.RecyclerView>
 

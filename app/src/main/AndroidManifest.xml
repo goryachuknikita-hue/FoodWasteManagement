@@ -28,9 +28,6 @@
             android:name=".RestaurantProfileViewForOrgActivity"
             android:exported="false" />
         <activity
-            android:name=".restaurantProfileViewActivity"
-            android:exported="false" />
-        <activity
             android:name=".OrganisationProfileActivity"
             android:exported="false" />
         <activity

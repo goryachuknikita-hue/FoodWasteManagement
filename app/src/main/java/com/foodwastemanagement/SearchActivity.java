@@ -1,12 +1,16 @@
 package com.foodwastemanagement;
 
+import static androidx.fragment.app.FragmentManager.TAG;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -37,10 +41,12 @@ public class SearchActivity extends AppCompatActivity {
         searchRecycler.setLayoutManager(new LinearLayoutManager(SearchActivity.this));
 
         searchBtn.setOnClickListener(new View.OnClickListener() {
+            @SuppressLint("RestrictedApi")
             @Override
             public void onClick(View v)
             {
                    String searchForProducts = userInput.getText().toString();
+                   Log.d(TAG, "onClick: " + searchForProducts);
                    searching(searchForProducts);
             }
         });
@@ -52,7 +58,7 @@ public class SearchActivity extends AppCompatActivity {
         productReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference().child("Products");
 
         FirebaseRecyclerOptions<ProductDatabase> options = new FirebaseRecyclerOptions.Builder<ProductDatabase>()
-                .setQuery(productReference.orderByChild("type").startAt(searchForProducts).endAt(searchForProducts + "\uf8ff"), ProductDatabase.class)
+                .setQuery(productReference.orderByChild("category").startAt(searchForProducts).endAt(searchForProducts), ProductDatabase.class)
                 .build();
 
         FirebaseRecyclerAdapter<ProductDatabase, ProductViewHolder> adapter = new FirebaseRecyclerAdapter<ProductDatabase, ProductViewHolder>(options)

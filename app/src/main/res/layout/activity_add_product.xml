@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -21,27 +19,23 @@
 
         <ImageView
             android:id="@+id/productimage"
-            android:layout_width="350dp"
+            android:layout_width="300dp"
             android:layout_height="200dp"
             android:layout_marginTop="60dp"
-            android:layout_marginStart="5dp"
+            android:layout_marginStart="30dp"
             android:background="@drawable/border4"
             android:clickable="true"
+
             android:contentDescription="Enter How Much Cookies You Want"
             android:cropToPadding="false"
             android:hint="Add image here">
 
         </ImageView>
 
-        <TextView
-            android:id="@+id/textview1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/border" />
 
         <EditText
             android:id="@+id/productname"
-            android:layout_width="500dp"
+            android:layout_width="match_parent"
             android:layout_height="60dp"
             android:layout_marginLeft="25dp"
             android:layout_marginTop="300dp"
@@ -51,7 +45,7 @@
             android:hint="Product Name"
             android:inputType="textMultiLine"
             android:padding="10dp"
-            android:textSize="25dp"
+            android:textSize="20dp"
             android:visibility="visible"
             tools:ignore="UnknownId"
             tools:visibility="visible" />
@@ -67,34 +61,32 @@
             android:textStyle="bold"
             android:background="@drawable/border4"
             android:hint="Product Description"
-
             android:inputType="textMultiLine"
             android:padding="10dp"
-            android:textSize="25dp"
+            android:textSize="20dp"
             android:visibility="visible"
             tools:ignore="UnknownId" />
 
         <EditText
             android:id="@+id/portions"
             android:layout_width="match_parent"
-            android:layout_height="80dp"
+            android:layout_height="60dp"
             android:layout_below="@+id/productdesc"
             android:layout_marginLeft="25dp"
             android:layout_marginTop="10dp"
             android:layout_marginRight="25dp"
             android:textStyle="bold"
             android:background="@drawable/border4"
-
             android:hint="How many portions will be donated"
             android:inputType="textMultiLine"
             android:padding="10dp"
-            android:textSize="25dp"
+            android:textSize="18dp"
             tools:ignore="UnknownId" />
 
         <EditText
             android:id="@+id/pickup"
             android:layout_width="match_parent"
-            android:layout_height="80dp"
+            android:layout_height="60dp"
             android:layout_below="@+id/portions"
             android:layout_marginLeft="25dp"
             android:layout_marginTop="10dp"
@@ -104,25 +96,24 @@
             android:hint="The Pickup Location"
             android:inputType="textMultiLine"
             android:padding="10dp"
-            android:textSize="25dp"
+            android:textSize="20dp"
             tools:ignore="UnknownId" />
 
         <EditText
             android:id="@+id/time"
             android:layout_width="match_parent"
-            android:layout_height="80dp"
+            android:layout_height="60dp"
             android:layout_below="@+id/pickup"
             android:layout_marginLeft="25dp"
             android:layout_marginTop="10dp"
             android:layout_marginRight="25dp"
             android:textStyle="bold"
             android:color="#FDDAB6"
-
             android:background="@drawable/border4"
             android:hint="How long it will be up for"
             android:inputType="textMultiLine"
             android:padding="10dp"
-            android:textSize="25dp"
+            android:textSize="20dp"
             tools:ignore="UnknownId" />
 
         <Button
@@ -130,8 +121,9 @@
             android:layout_width="350dp"
             android:layout_height="80dp"
             android:layout_below="@+id/time"
-            android:layout_marginLeft="5dp"
-            android:layout_marginTop="85dp"
+            android:layout_marginStart="35dp"
+            android:layout_marginEnd="35dp"
+            android:layout_marginTop="40dp"
             android:backgroundTint="@color/black"
             android:padding="22dp"
             android:text="Upload your food"

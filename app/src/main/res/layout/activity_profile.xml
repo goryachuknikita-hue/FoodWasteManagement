@@ -13,17 +13,18 @@
        android:orientation="vertical">
 
       <RelativeLayout
+          android:id="@+id/imageRelativeLayout"
           android:layout_width="match_parent"
-          android:layout_height="100dp"
-          android:background="#F5E9CF">
+          android:layout_height="270dp"
+          android:background="#EEEEEE">
 
          <ImageView
              android:id="@+id/imageView1"
-             android:layout_width="250dp"
+             android:layout_width="fill_parent"
              android:layout_height="255dp"
              android:layout_centerVertical="true"
              android:layout_marginLeft="40dp"
-             android:layout_marginTop="80dp"
+             android:layout_marginTop="50dp"
              android:layout_marginRight="40dp"
              android:adjustViewBounds="true"
              android:background="@drawable/no_profile_pic"
@@ -40,8 +41,9 @@
       </RelativeLayout>
 
       <RelativeLayout
-          android:layout_width="323dp"
-          android:layout_height="300dp"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:layout_below="@+id/imageRelativeLayout"
           android:layout_margin="10dp"
           android:background="#F5E9CF"
           android:padding="40dp">
@@ -67,7 +69,7 @@
              android:layout_width="wrap_content"
              android:layout_height="wrap_content"
              android:layout_below="@id/line1"
-             android:layout_marginTop="10dp"
+             android:layout_marginTop="20dp"
              android:hint="Restaurants Email"
              android:textSize="20dp"
              android:textStyle="bold" />
@@ -85,7 +87,7 @@
              android:layout_width="wrap_content"
              android:layout_height="wrap_content"
              android:layout_below="@id/line2"
-             android:layout_marginTop="10dp"
+             android:layout_marginTop="20dp"
              android:hint="Restaurants phone number"
              android:textSize="20dp"
              android:textStyle="bold" />
@@ -95,7 +97,7 @@
              android:layout_width="1700dp"
              android:layout_height="5dp"
              android:layout_below="@id/textview3"
-             android:layout_marginTop="10dp"
+             android:layout_marginTop="20dp"
              android:background="@color/black" />
 
          <TextView
@@ -103,7 +105,7 @@
              android:layout_width="wrap_content"
              android:layout_height="wrap_content"
              android:layout_below="@id/line3"
-             android:layout_marginTop="10dp"
+             android:layout_marginTop="20dp"
              android:hint="Restaurants city of location"
              android:textSize="20dp"
              android:textStyle="bold" />
@@ -121,9 +123,9 @@
              android:layout_width="wrap_content"
              android:layout_height="wrap_content"
              android:layout_below="@id/line4"
-             android:layout_marginTop="10dp"
+             android:layout_marginTop="20dp"
              android:hint="Pickup location for food"
-             android:textSize="25dp"
+             android:textSize="20dp"
              android:textStyle="bold" />
 
          <View
@@ -139,9 +141,9 @@
              android:layout_width="600dp"
              android:layout_height="wrap_content"
              android:layout_below="@id/line5"
-             android:layout_marginTop="10dp"
+             android:layout_marginTop="20dp"
              android:hint="The cuisine of the restaurant"
-             android:textSize="25dp"
+             android:textSize="20dp"
              android:textStyle="bold" />
 
          <View
@@ -157,9 +159,9 @@
              android:layout_width="250dp"
              android:layout_height="wrap_content"
              android:layout_below="@id/line6"
-             android:layout_marginTop="10dp"
+             android:layout_marginTop="20dp"
              android:hint="About the restaurant"
-             android:textSize="25dp"
+             android:textSize="20dp"
              android:textStyle="bold" />
 
          <View
@@ -174,33 +176,72 @@
 
       <Button
           android:id="@+id/donateButton"
-          android:layout_width="300dp"
-          android:layout_height="50dp"
+          android:layout_width="match_parent"
+          android:layout_height="70dp"
           android:text="Donate Food Here"
           android:textSize="25dp"
           android:textStyle="bold"
           android:layout_marginTop="20dp"
           android:backgroundTint="@color/black"
           android:layout_marginLeft="25dp"
+          android:layout_marginRight="25dp"
           android:padding="0dp"/>
+
+      <TextView
+          android:id="@+id/ordersText"
+          android:layout_width="250dp"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="40dp"
+          android:layout_below="@+id/donateButton"
+          android:layout_above="@+id/orderListView"
+          android:text="Orders"
+          android:textSize="30dp"
+          android:textStyle="bold" />
+
+      <View
+          android:id="@+id/line8"
+          android:layout_width="150dp"
+          android:layout_height="5dp"
+          android:layout_below="@id/ordersText"
+          android:layout_marginTop="10dp"
+          android:background="@color/black" />
 
       <RelativeLayout
           android:layout_width="match_parent"
           android:layout_height="match_parent">
 
          <ListView
+             android:id="@+id/orderListView"
              android:layout_width="match_parent"
-             android:layout_height="200dp"
-             android:id="@+id/orderListView">
+             android:layout_height="400dp"
+             android:layout_marginTop="10dp">
 
          </ListView>
+
+         <TextView
+             android:id="@+id/productsText"
+             android:layout_width="match_parent"
+             android:layout_height="match_parent"
+             android:layout_below="@+id/orderListView"
+             android:layout_marginTop="40dp"
+             android:text="Your Products"
+             android:textSize="30dp"
+             android:textStyle="bold" />
+
+         <View
+             android:id="@+id/line9"
+             android:layout_width="150dp"
+             android:layout_height="5dp"
+             android:layout_below="@id/productsText"
+             android:layout_marginTop="10dp"
+             android:background="@color/black" />
 
 
          <androidx.recyclerview.widget.RecyclerView
              android:id="@+id/productsRecycler"
-             android:layout_width="359dp"
+             android:layout_width="match_parent"
              android:layout_height="260dp"
-             android:layout_below="@+id/orderListView"
+             android:layout_below="@+id/line9"
              android:layout_marginTop="10dp"
              app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
              app:layout_constraintVertical_bias="0.0">
