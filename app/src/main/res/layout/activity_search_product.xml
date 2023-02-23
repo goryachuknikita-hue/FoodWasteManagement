@@ -32,7 +32,7 @@
           android:layout_height="170dp"
           android:backgroundTint="@color/black"
           android:text="Search"
-          android:textSize="16dp"
+          android:textSize="20dp"
           android:textStyle="bold"
           android:layout_toRightOf="@+id/searchBarInput"
           android:layout_marginTop="10dp"

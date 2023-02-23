@@ -32,7 +32,7 @@
             android:layout_marginLeft="20dp"
             android:layout_toRightOf="@+id/searchBarInput"
             android:text="Search"
-            android:textSize="16dp" />
+            android:textSize="20dp" />
 
     </RelativeLayout>
 
