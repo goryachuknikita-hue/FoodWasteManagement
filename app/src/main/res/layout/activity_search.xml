@@ -27,7 +27,7 @@
 
         <Button
             android:id="@+id/buttonSearch"
-            android:layout_width="150dp"
+            android:layout_width="140dp"
             android:layout_height="50dp"
             android:text="Search"
             android:textSize="20dp"
@@ -35,7 +35,7 @@
             android:textStyle="bold"
             android:layout_toRightOf="@+id/searchBarInput"
             android:layout_marginTop="7dp"
-            android:layout_marginLeft="20dp"/>
+            android:layout_marginLeft="10dp"/>
         
     </RelativeLayout>
 

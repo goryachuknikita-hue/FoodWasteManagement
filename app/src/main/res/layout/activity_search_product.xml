@@ -16,8 +16,8 @@
 
       <EditText
           android:id="@+id/searchBarInput"
-          android:layout_width="250dp"
-          android:layout_height="50dp"
+          android:layout_width="180dp"
+          android:layout_height="40dp"
           android:layout_marginTop="10dp"
           android:hint="Search by restaurant/product location"
           android:layout_centerVertical="true"
@@ -28,15 +28,15 @@
 
       <Button
           android:id="@+id/buttonSearch"
-          android:layout_width="140dp"
-          android:layout_height="50dp"
+          android:layout_width="130dp"
+          android:layout_height="45dp"
           android:backgroundTint="@color/black"
           android:text="Search"
           android:textSize="20dp"
           android:textStyle="bold"
           android:layout_toRightOf="@+id/searchBarInput"
           android:layout_marginTop="7dp"
-          android:layout_marginLeft="10dp"/>
+          android:layout_marginLeft="15dp"/>
 
     </RelativeLayout>
 

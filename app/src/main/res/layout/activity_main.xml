@@ -24,14 +24,14 @@
 
     <EditText
         android:id="@+id/editTextTextPersonName2"
-        android:layout_width="385dp"
+        android:layout_width="355dp"
         android:layout_height="80dp"
         android:layout_marginTop="150dp"
         android:ems="10"
         android:inputType="textPersonName"
         android:padding="15dp"
         android:text="Are you business or non-profit?"
-        android:textSize="25dp"
+        android:textSize="23dp"
         android:textStyle="bold"
         android:background="@drawable/border3"
         app:layout_constraintBottom_toTopOf="@+id/button"

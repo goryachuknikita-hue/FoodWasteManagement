@@ -43,7 +43,7 @@
 
     <Button
         android:id="@+id/remove"
-        android:layout_width="350dp"
+        android:layout_width="300dp"
         android:layout_height="65dp"
         android:layout_marginLeft="30dp"
         android:layout_marginTop="480dp"
@@ -51,6 +51,6 @@
         android:backgroundTint="@color/black"
         android:padding="0dp"
         android:text="Remove Product"
-        android:textSize="30sp" />
+        android:textSize="20sp" />
 
 </RelativeLayout>
