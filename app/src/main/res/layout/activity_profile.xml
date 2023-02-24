@@ -7,6 +7,30 @@
     android:background="#F5E9CF"
     tools:context=".ProfileActivity">
 
+   <!--       app:srccompat sets a drawable as the content of the ImageView-->
+   <!--       android:layout_margin = sets the distance from the margins-->
+   <!--       android:background="@drawable/border" sets the border-->
+   <!--       android:padding sets the padding of the text-->
+   <!--       android:textstyle="bold" make the text bold-->
+   <!--       android:textsize changes the size of the text -->
+   <!--       android:id sets the id for the element-->
+   <!--       android:backgroundTint changes the background's colour-->
+   <!--       android:color sets the color for the element-->
+   <!--       android:hint inserts text -->
+   <!--       android:layout_width="match parent"  is used for referring to the parent size-->
+   <!--       android:layout_width="wrap_content" takes the length of
+              the text and wraps its content-->
+   <!--       app:layout_constraint is used to define a layout by assigning constraints
+              for every child -->
+   <!--       view/widget relative to other views present-->
+   <!--       tools:layout_editor_absoluteX takes the screen and give it a margin left-->
+   <!--       android:scaleType is used for uniformly scaling the image bounds to the ImageView-->
+   <!--       android:gravity is an attribute that sets the gravity of the content of the view its
+              used on-->
+   <!--       Layout Managers (or simply layouts) are said to be extensions of the ViewGroup
+              class-->
+
+
    <LinearLayout
        android:layout_width="match_parent"
        android:layout_height="wrap_content"

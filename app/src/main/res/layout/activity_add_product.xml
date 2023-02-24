@@ -11,6 +11,17 @@
     tools:context=".AddProduct"
     tools:visibility="visible">
 
+<!--       android:layout_margin = sets the distance from the margins-->
+<!--       android:background="@drawable/border" sets the border-->
+<!--       android:padding sets the padding of the text-->
+<!--       android:textstyle="bold" make the text bold-->
+<!--       android:textsize changes the size of the text -->
+<!--       android:id sets the id for the element-->
+<!--       android:backgroundTint changes the background's colour-->
+<!--       android:color sets the color for the element-->
+<!--       android:hint inserts text -->
+
+
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

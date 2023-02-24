@@ -11,6 +11,8 @@ import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.LargeTest;
 
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -21,10 +23,21 @@ public class MainActivityTest {
 
     @Rule
     public ActivityScenarioRule activityRule =
-            new ActivityScenarioRule<>(MainActivity.class);
+            new ActivityScenarioRule<>(SearchActivityProduct.class);
+    @Before
+    public void setUp() throws Exception {
+        //before test execution
+
+    }
 
     @Test
     public void listGoesOverTheFold() {
-        onView(withId(R.id.Main_layout)).check(matches(isDisplayed()));
+        onView(withId(R.id.recyclerSearch)).check(matches(isDisplayed()));
+    }
+
+    @After
+    public void tearDown() throws Exception{
+        //after test execution
+
     }
 }
