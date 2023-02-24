@@ -329,6 +329,7 @@ public class ProfileActivity extends AppCompatActivity {
                         getAuth = FirebaseAuth.getInstance();
                         FirebaseUser firebaseUser = getAuth.getCurrentUser();
                         restaurantData.child(firebaseUser.getUid()).child("profileImage").setValue(imageUrl);
+                        progBox.dismiss();
                     }
                 });
             }

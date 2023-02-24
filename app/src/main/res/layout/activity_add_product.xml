@@ -5,8 +5,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F5E9CF"
-    android:clipToPadding="false"
-    android:scrollbarStyle="insideOverlay"
     android:visibility="visible"
     tools:context=".AddProduct"
     tools:visibility="visible">
@@ -24,21 +22,19 @@
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:visibility="visible"
-        tools:visibility="visible">
+        android:layout_height="wrap_content">
 
         <ImageView
             android:id="@+id/productimage"
             android:layout_width="300dp"
             android:layout_height="200dp"
             android:layout_marginTop="60dp"
-            android:layout_marginStart="30dp"
             android:background="@drawable/border4"
             android:clickable="true"
-
+            android:layout_centerHorizontal="true"
             android:contentDescription="Enter How Much Cookies You Want"
             android:cropToPadding="false"
+            android:scaleType="fitXY"
             android:hint="Add image here">
 
         </ImageView>

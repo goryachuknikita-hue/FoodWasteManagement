@@ -123,7 +123,6 @@ public class ProductInformationActivity extends AppCompatActivity {
                             if(task.isSuccessful())
                             {
                                 Toast.makeText(ProductInformationActivity.this, "Order uploaded successfully", Toast.LENGTH_SHORT).show();
-                                productReference.child(pid).child("status").setValue("Ordered");
                                 removeFoodFromSystem(pid);
 
                             }

@@ -2,7 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="135dp"
+    android:layout_height="match_parent"
     xmlns:tools="http://schemas.android.com/tools"
     tools:context=".SearchActivity">
 
@@ -66,13 +66,13 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerSearch"
         android:layout_width="match_parent"
-        android:layout_height="580dp"
-        android:layout_below="@+id/textView13"
+        android:layout_height="700dp"
+        android:layout_below="@+id/rel_layout"
         android:layout_marginTop="10dp">
 
     </androidx.recyclerview.widget.RecyclerView>
 
-    <TextView
+    <!--<TextView
         android:id="@+id/textView13"
         android:layout_width="match_parent"
         android:background="#EEEEEE"
@@ -83,7 +83,7 @@
         android:layout_marginBottom="-1dp"
         android:text="Categories(Vegetables, Fruit, Diary, Starch, Pulses, Seafood, Meat/Poultry, Vegetarian, Vegan"
         android:textSize="20dp"
-        android:textStyle="bold" />
+        android:textStyle="bold" />-->
 
 </RelativeLayout>
 

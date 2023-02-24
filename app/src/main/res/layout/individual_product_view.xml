@@ -59,6 +59,19 @@
             android:textSize="20dp"
             android:textStyle="bold" />
 
+        <!-- <TextView
+            android:id="@+id/foodCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/product_name"
+            android:layout_marginTop="20dp"
+            android:padding="5dp"
+            android:background="@drawable/border4"
+            android:hint="Product Name"
+            android:textAlignment="center"
+            android:textSize="20dp"
+            android:textStyle="bold" /> -->
+
         <TextView
             android:id="@+id/product_city"
             android:layout_width="match_parent"
