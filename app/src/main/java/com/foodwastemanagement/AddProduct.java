@@ -50,6 +50,7 @@ public class AddProduct extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_product);
 
+        // retrieve the category from the previous message into this activity
         category = getIntent().getExtras().get("category").toString();
         refForProductImage = FirebaseStorage.getInstance("gs://food-waste-management-a2f11.appspot.com/").getReference().child("Product Images");
 
@@ -64,6 +65,8 @@ public class AddProduct extends AppCompatActivity {
         addProductButton = findViewById(R.id.addproduct);
         productID = Long.toString(System.currentTimeMillis());
 
+        // When the blank image is clicked, open the gallery, select the image and upload it to firebase storage
+        // and database
         productImage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

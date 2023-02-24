@@ -77,6 +77,9 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void logIn(String em, String pwd) {
+
+        // Here we use signInWithEmailAndPassword, a function provided by firebase authentication to sign in users based on their user Id
+        // and email that is stored in firebase authentictaion when restaurant/organisation registers.
         loginProfile.signInWithEmailAndPassword(em, pwd).addOnCompleteListener(LoginActivity.this, new OnCompleteListener<AuthResult>() {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
@@ -85,6 +88,11 @@ public class LoginActivity extends AppCompatActivity {
                     String uid = task.getResult().getUser().getUid();
                     profileRestReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference().child("Registered Restaurants");
                     profileOrgReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference().child("Registered Organisations");
+
+                    // Here, we get the instance of both the registered users and restaurant.
+                    // The value event listener is set on the database reference for a restaurant with its child node being the user id
+                    // The valueEventListener searches for the value of the user id in the child node in the registered restaurants data
+                    // If its found, its a restaurant so load up the restaurant side of the app, if not its an organisation
                     DatabaseReference uidRefRest = profileRestReference.child(uid);
                     ValueEventListener eventListener = new ValueEventListener() {
                         @Override

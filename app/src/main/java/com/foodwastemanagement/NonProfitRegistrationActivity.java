@@ -31,6 +31,7 @@ public class NonProfitRegistrationActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_non_profit_registration);
 
+        //Setting the parameters to each editText in the xml for this file via its android:id
         name = findViewById(R.id.editText);
         emailAddress = findViewById(R.id.editText2);
         password = findViewById(R.id.editText3);
@@ -42,6 +43,8 @@ public class NonProfitRegistrationActivity extends AppCompatActivity {
         profileButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+
+                // when the register button is clicked, fetch the data that the user entered into each editText
                 String n = name.getText().toString();
                 String email = emailAddress.getText().toString();
                 String pWord = password.getText().toString();
