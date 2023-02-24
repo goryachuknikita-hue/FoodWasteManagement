@@ -1,5 +1,9 @@
 package com.foodwastemanagement;
 
+// This is the database model for registered organisations with the this.(something) being the key values
+// in the database and the strings passed into the function, being the values
+// It also contains the getter and setters for each key to retrieve and set data
+
 public class EnterOrganisationData
 {
     public String title, email, phone, location, description;

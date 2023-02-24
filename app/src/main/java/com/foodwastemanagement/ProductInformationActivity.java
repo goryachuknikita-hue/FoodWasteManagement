@@ -59,6 +59,7 @@ public class ProductInformationActivity extends AppCompatActivity {
         productReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference().child("Products");
         referenceProdImage = FirebaseStorage.getInstance("gs://food-waste-management-a2f11.appspot.com/").getReference("Product Images");
 
+        // using the PorductDatabase class, set the text to each textView based on the pid bassed to the child()
         productReference.child(pid).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot)
@@ -86,6 +87,8 @@ public class ProductInformationActivity extends AppCompatActivity {
             }
         });
 
+        // When the order button is clicked, call the addOrderToDatabase function which adds the
+        //details of the order to the order child in firebase
         orderButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v)
@@ -97,6 +100,8 @@ public class ProductInformationActivity extends AppCompatActivity {
 
     private void addOrderToDatabase(String pid, String name, String idUser)
     {
+        // get the orders firebase reference, user id and a string with both of them combined which will be
+        // the child node name of the order for this specific order
         DatabaseReference ordersReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Orders");
         //Log.d(TAG, "productId: " + pid);
         //Log.d(TAG, "prodName: " + name);

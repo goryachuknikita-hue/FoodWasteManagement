@@ -122,6 +122,10 @@ public class AddProduct extends AppCompatActivity {
 
                             Toast.makeText(AddProduct.this, "Failed to upload image", Toast.LENGTH_SHORT).show();
                         }
+
+                        // This addOnsuccesslistener adds the product to firebase database and retrieves the image url via the
+                        // Task<Uri> and passes it to the productDataIntoDatabase function along with ll the other entries that
+                        // are to be saved in the products database
                     }).addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
                         @Override
                         public void onSuccess(UploadTask.TaskSnapshot taskSnapshot)
@@ -170,16 +174,23 @@ public class AddProduct extends AppCompatActivity {
     }
 
     private void productDataIntoDatabase(String category, String imageUrl, String productID, String name, String desc, String portions, String collect, String duration) {
+        // Get current userId
         FirebaseAuth toGetUserId = FirebaseAuth.getInstance();
         FirebaseUser firebaseUser = toGetUserId.getCurrentUser();
         String userId = firebaseUser.getUid();
         DatabaseReference restaurantRef = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Registered Restaurants");
+        // Call the value event listener on the registered restaurants reference in firebase to retrieve the name of the restaurant
+        // that is uploading this product to the database
         restaurantRef.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot)
             {
+                // this retrieves the restaurants name from the title key in the data
                 restName = snapshot.child(userId).child("title").getValue(String.class);
                 //Log.d(TAG, "Restaurant: " + restName);
+
+                // pass all the strings into the product database model and set the value of
+                // each key in the model and set the child node to be productID
                 ProductDatabase writeData = new ProductDatabase(userId, restName, category, imageUrl, productID, name, desc, portions, collect, duration);
                 DatabaseReference productsReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference("Products");
                 productsReference.child(productID).setValue(writeData).addOnCompleteListener(new OnCompleteListener<Void>() {

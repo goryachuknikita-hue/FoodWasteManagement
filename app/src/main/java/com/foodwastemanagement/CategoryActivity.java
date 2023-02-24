@@ -7,6 +7,9 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
+// This activity defines the categories that the restaurant can pick and when clicked on, passes it via
+// intent.putExtra into the addProduct activity to save the category of the product in the database
+
 public class CategoryActivity extends AppCompatActivity {
 
     private TextView veg, fruit, diary, starch, pulses, seafood, meat, vegetarian, vegan;

@@ -1,5 +1,8 @@
 package com.foodwastemanagement;
 
+// This is the database model for the products with the this.(something) being the key values
+// in the database and the strings passed into the function, being the values
+// It also contains the getter and setters for each key to retrieve and set data
 public class ProductDatabase {
 
     public String uID, restaurantName, category, image, prodId, title, details, amount, pickUp, timeAvailable;

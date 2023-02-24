@@ -58,6 +58,8 @@ public class  ProductPageActivity extends AppCompatActivity {
         productReference = FirebaseDatabase.getInstance("https://food-waste-management-a2f11-default-rtdb.europe-west1.firebasedatabase.app/").getReference().child("Products");
         productReference.child(firebaseAuth.getUid());
 
+        // This is the whole recycler View for the products page with the productdatabase class being the model to set data into each view in the recyclerView
+        // and the ProductviewHolder is the holder that defines the holder that will house all the data fetched by the adapter
         FirebaseRecyclerOptions<ProductDatabase> options = new FirebaseRecyclerOptions.Builder<ProductDatabase>().setQuery(productReference, ProductDatabase.class).build();
 
         FirebaseRecyclerAdapter<ProductDatabase, ProductViewHolder> adapter =
@@ -72,6 +74,7 @@ public class  ProductPageActivity extends AppCompatActivity {
                         holder.restName.setText("From: " + model.getRestaurantName());
                         //holder.status.setText("Status: " + model.getStatus());
 
+                        // If the organisation clicks on the holder, show that products individual page
                         holder.itemView.setOnClickListener(new View.OnClickListener() {
                             @Override
                             public void onClick(View v) {
@@ -80,6 +83,8 @@ public class  ProductPageActivity extends AppCompatActivity {
                                 startActivity(intent);
                             }
                         });
+
+                        // If the organisation clicks on the restaurant name in the holder, show the restaurants profile page
 
                         holder.restName.setOnClickListener(new View.OnClickListener() {
                             @Override

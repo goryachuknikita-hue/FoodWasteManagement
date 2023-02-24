@@ -7,6 +7,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import io.reactivex.rxjava3.annotations.NonNull;
 
+// This java class defines the order view holder for the recyclerview.
+// It defines where and what will be shown in the recycler view for each different individual item
+
 public class OrderViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
 
     public TextView pName, orgName, orgPhone;
@@ -22,6 +25,7 @@ public class OrderViewHolder extends RecyclerView.ViewHolder implements View.OnC
 
     }
 
+    // These define the actions of clicking on the view holder
     public void setItemClickListener(ProductClickListener listener)
     {
         this.listener = listener;
